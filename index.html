@@ -1,0 +1,268 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ruta Servicios Web</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Ruta de 7 estaciones: cada bloque es un nodo de una red; una columna de lectura */
+:root{--bg:#f3f6fa;--card:#fff;--fg:#132033;--mut:#526079;--line:#d3dce9;--acc:#2352d9;--onacc:#fff;--soft:#e6ecfc;--ok:#0f7a4f;--oksoft:#ddf3e8;--bad:#b3362c;--badsoft:#fbe5e2;--tip:#fff1c9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1522;--card:#172133;--fg:#e9eef7;--mut:#a4b1c8;--line:#2c3a54;--acc:#8aa8ff;--onacc:#0b1220;--soft:#202e4d;--ok:#5fd3a0;--oksoft:#133428;--bad:#ff9a8f;--badsoft:#401f1f;--tip:#3b3214;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1522;--card:#172133;--fg:#e9eef7;--mut:#a4b1c8;--line:#2c3a54;--acc:#8aa8ff;--onacc:#0b1220;--soft:#202e4d;--ok:#5fd3a0;--oksoft:#133428;--bad:#ff9a8f;--badsoft:#401f1f;--tip:#3b3214;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:17px/1.55 'Atkinson Hyperlegible',system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding-block:20px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15;text-wrap:balance;margin:0 0 10px}
+h1{font-size:2.1rem}h2{font-size:1.55rem}h3{font-size:1.15rem}
+p,ul,ol{margin:0 0 12px}ul,ol{padding-left:22px}li{margin-bottom:4px}
+.mut{color:var(--mut);font-size:.92rem}
+button{font:inherit;color:var(--fg);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 16px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--acc)}button:disabled{cursor:default}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pri{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.between{justify-content:space-between}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0;min-width:0}
+.bar{height:10px;background:var(--soft);border-radius:9px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--ok)}
+.route{list-style:none;padding:0;margin:20px 0}
+.route li{position:relative;padding-left:54px;margin-bottom:12px}
+.route li:not(:last-child)::after{content:"";position:absolute;left:18px;top:50px;bottom:-14px;border-left:3px dotted var(--line)}
+.node{position:absolute;left:0;top:12px;width:39px;height:39px;border-radius:50%;border:3px solid var(--acc);display:grid;place-items:center;font-weight:700;background:var(--bg)}
+.done .node{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.route button{width:100%;text-align:left;display:block}.route b{display:block}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0}
+.tabs button{padding:9px 4px}.tabs [aria-pressed="true"]{background:var(--soft);border-color:var(--acc);font-weight:700}
+.tip{background:var(--tip);border-radius:10px;padding:12px 14px;margin:12px 0 0}
+.tw{overflow-x:auto;margin-bottom:12px}table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{background:var(--soft)}
+.flip{width:100%;min-height:220px;font-size:1.25rem;padding:24px;border-width:2px}
+.flip.back{background:var(--soft);border-color:var(--acc)}.flip small{display:block;color:var(--mut);margin-top:16px;font-size:.85rem}
+.opts{display:grid;gap:10px;margin:14px 0}.opts button{text-align:left}
+.opts .good{background:var(--oksoft);border-color:var(--ok)}.opts .wrong{background:var(--badsoft);border-color:var(--bad)}
+.stack{display:grid;gap:6px;margin:10px 0}.stack button{text-align:left;padding:8px 14px}.stack [aria-pressed="true"]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.out{background:var(--soft);border-radius:10px;padding:12px 14px;min-height:76px}
+.env{border:2px solid var(--acc);border-radius:12px;padding:10px;display:grid;gap:8px}.env .in{margin-left:18px}
+</style>
+<main id="app"></main>
+<script>
+const T=(h,r)=>'<div class="tw"><table><tr>'+h.split('|').map(x=>`<th>${x}</th>`).join('')+'</tr>'+r.map(l=>'<tr>'+l.split('|').map(x=>`<td>${x}</td>`).join('')+'</tr>').join('')+'</table></div>';
+const L=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+const P=x=>`<p>${x}</p>`, TIP=x=>`<div class="tip">${x}</div>`;
+// q: [pregunta, correcta, mala, mala, explicación]
+const B=[
+{t:'Sistemas distribuidos',s:'¿Cómo trabajan juntas varias computadoras?',pg:'3–6, 23, 28, 44–46',
+l:[
+['La idea',P('Varios programas en distintos <b>nodos</b> (computadoras) cooperan por una red para lograr un objetivo común.')+P('Su finalidad es <b>eliminar cuellos de botella y puntos centrales de error</b>.')+TIP('<b>Imagínalo así:</b> varios cocineros preparan un mismo banquete. Si uno falta, otro puede cubrirlo.')],
+['5 características',L(['<b>Re</b>cursos compartidos: hardware, software y datos','<b>Pro</b>cesamiento simultáneo','<b>Es</b>calabilidad: se pueden agregar máquinas','<b>De</b>tección de errores más fácil','<b>Tra</b>nsparencia: un nodo accede y se comunica con otros'])+TIP('Truco: <b>Re-Pro-Es-De-Tra</b>.')],
+['Centralizado o distribuido',T('|Centralizado|Distribuido',['Cálculo|Un ordenador en un lugar|Varios nodos','Fallos|Punto de error único|Otro nodo puede reemplazar','Carga|El centro puede saturarse|Se reparte'])+P('La diferencia principal es el <b>patrón de comunicación entre nodos</b>.')],
+['Ventajas, desventajas y capas',P('<b>A favor:</b> fiabilidad, rendimiento, redundancia y escalado horizontal y vertical.')+P('<b>En contra:</b> complejidad, mantenimiento y organización difíciles. Cuesta saber cómo se relacionan los componentes y quién es su dueño. Cambiar uno puede afectar a otros y a los clientes.')+P('<b>Capas:</b> aplicaciones y servicios → middleware → sistema operativo → hardware. Las dos últimas son la <b>plataforma</b>.')],
+['Taxonomía',T('Software|Hardware|Ejemplo',['Débil|Débil|Sistema operativo de red, NFS (archivos remotos como locales)','Fuerte|Fuerte|Multiprocesador (sistema paralelo)','Fuerte|Débil|Sistema realmente distribuido (imagen de sistema único)'])],
+['Cloud, grid y cluster',P('La computación distribuida <b>divide tareas</b> entre computadoras: redes sociales, banca en línea, juegos multijugador.')+T('Modelo|Clave',['Cloud|Servicios escalables por Internet','Grid|Supercomputador virtual: ciencia, criptografía','Cluster|Conjunto que suma capacidad: big data, automatización'])+T('Nube|Tú…',['SaaS|usas aplicaciones hechas (ERP, CRM)','PaaS|desarrollas tus aplicaciones','IaaS|usas infraestructura: servidores, cortafuegos'])]],
+q:[
+['¿Cuál es la finalidad de un sistema distribuido?','Eliminar cuellos de botella y puntos centrales de error','Reunir todo en un solo ordenador','Evitar el uso de redes','Se reparte el trabajo para no depender de un solo punto.'],
+['¿Cuál es una desventaja de un sistema distribuido?','Mayor complejidad','Un único punto de error','Imposibilidad de escalar','Muchos componentes son más difíciles de organizar y mantener.'],
+['¿Qué modelo sirve para desarrollar tus propias aplicaciones?','PaaS','SaaS','IaaS','PaaS es la plataforma para desarrollar.'],
+['¿Qué forma la plataforma?','Hardware y sistema operativo','Middleware y aplicaciones','Solo la red','Son las dos capas inferiores.'],
+['¿Qué modelo crea un supercomputador virtual según las diapositivas?','Grid computing','SaaS','Cliente delgado','Grid combina un grupo de ordenadores.'],
+['Software fuertemente acoplado sobre hardware débil es…','Un sistema realmente distribuido','Un sistema operativo de red','Un multiprocesador','Ofrece imagen de sistema único.']]},
+{t:'Cliente-servidor',s:'¿Quién pide y quién responde?',pg:'15–22, 24–27',w:'cs',
+l:[
+['La idea',P('Es un estilo de arquitectura distribuida con un <b>consumidor</b> (cliente) y un <b>proveedor</b> (servidor).')+TIP('<b>Imagínalo así:</b> en un restaurante tú pides y la cocina responde. Pruébalo abajo.')],
+['Cliente y servidor',T('Cliente|Servidor',['Pide y usa el servicio|Da funciones o datos','<b>Proactivo</b>: llama cuando necesita|<b>Reactivo</b>: espera, recibe, procesa y responde','Arranca, trabaja y acaba|Ejecución continua; puede arrancarse o pararse aparte','Interfaz gráfica, lógica de aplicaciones, errores|Datos, archivos, impresión, funciones comunes','Evita llamar a otros clientes|Expone cómo conectarse (por lo general TCP/IP)'])+P('El cliente representa datos y dispara acciones; el servidor hace el trabajo pesado. Pueden usar tecnologías distintas, pero el mismo protocolo.')],
+['Arranque y estructura',P('<b>Estático:</b> arranca con la plataforma; parámetros en archivos INI, XML o tablas de base de datos.')+P('<b>Dinámico:</b> lo arranca el primer cliente que lo necesita. Se asocia a reusabilidad y relocalización.')+P('<b>Estructura:</b> cada parte tiene su código y módulos, comparten una librería común y se compilan por separado.')],
+['10 tipos de servidor',T('Servidor|Clave',['Archivos|Compartir ficheros, copias, tolerancia a fallos','Impresión|Atiende a muchos clientes','Aplicaciones|Ejecución remota','DNS|Nombres → direcciones IP','Correo|Guarda mensajes hasta que se piden','Web|Apache, IIS, Nginx','Base de datos|Oracle, SQL Server, DB2, Informix','Virtual|Lo crea un hipervisor','Proxy|Intermediario, aísla por seguridad','Supervisión|Vigila la red sin interferir'])],
+['Ventajas y desventajas',P('<b>Ventajas:</b> <b>Ce</b>ntralización, <b>Se</b>guridad, <b>Fá</b>cil instalación del cliente, <b>Se</b>paración de responsabilidades y <b>Po</b>rtabilidad.')+P('<b>Desventajas:</b> actualizar clientes, concurrencia, “todo o nada” (si cae el servidor, caen los clientes), protocolos de bajo nivel (Sockets, HTTP, RPC) y depuración difícil.')+TIP('Truco: <b>Ce-Se-Fá-Se-Po</b>.')],
+['Variantes',L(['<b>Varios servidores:</b> desempeño y confiabilidad; datos replicados o distribuidos','<b>Proxy y caché:</b> guarda recursos pedidos recientemente','<b>Código móvil:</b> código enviado al cliente (applets)','<b>Agente móvil:</b> código y datos que migran y trabajan solos','<b>Cliente delgado:</b> muestra ventanas; la aplicación corre en el servidor (X11)','<b>Redes espontáneas:</b> dispositivos entran y salen de redes inalámbricas, como en un hotel'])]],
+q:[
+['¿Por qué el servidor es reactivo?','Espera una petición para actuar','Llama primero al cliente','Se apaga tras cada petición','Espera, procesa, responde y vuelve a esperar.'],
+['¿Qué servidor traduce nombres a direcciones IP?','DNS','Proxy','Correo','DNS resuelve nombres.'],
+['En el arranque dinámico, ¿quién inicia el servidor?','El primer cliente que lo necesita','La impresora','Siempre el arranque general','El arranque general corresponde al estático.'],
+['¿Qué significa “todo o nada”?','Si cae el servidor, los clientes quedan inoperables','Todos los clientes son servidores','No hay datos centralizados','Los clientes dependen del servidor.'],
+['¿Quién crea los servidores virtuales?','El hipervisor','El proxy','El DNS','Es el software especializado que los define.'],
+['En un cliente delgado, ¿dónde corre la aplicación?','En el servidor','Solo en el cliente','En el router','El cliente muestra las ventanas localmente.']]},
+{t:'Redes y protocolos',s:'¿Con qué reglas viajan los datos?',pg:'29–37',w:'osi',
+l:[
+['Redes y modos',P('Un <b>protocolo</b> es un conjunto de reglas para comunicarse.')+T('Modo|Sentido|Imagina',['Simplex|Uno solo|Radio comercial','Half-dúplex|Ambos, por turnos|Walkie-talkie','Full-dúplex|Ambos a la vez|Llamada'])+P('En el dibujo de la diapositiva 29, Linux y OS X usan <b>NFS</b>; Windows usa <b>SMB</b> para llegar al servidor de archivos.')+P('<b>Componentes de una red:</b> PC y estaciones, servidor, bus y anillo LAN, puente, enrutador, WAN, computadora principal, procesador frontal, módems, multiplexores, líneas y terminales.')],
+['Modelo OSI',P('7 capas. De la 1 a la 7: Física, Enlace, Red, Transporte, Sesión, Presentación, Aplicación. Explóralas abajo.')+P('Capas del <b>mismo nivel</b> en dos equipos usan <b>protocolos</b>; capas vecinas de un equipo usan <b>interfaces</b>.')+TIP('Truco: <b>“Fui En Resumen: Todo Sale Para Aprobar”</b>.')],
+['IEEE 802 (redes LAN)',T('Estándar|Tema',['802.1|Introducción y primitivas de interfaz','802.2|LLC, parte superior del enlace','<b>802.3</b>|<b>Ethernet (CSMA/CD)</b>','802.4|Testigo en bus','802.5|Testigo en anillo','802.6|Red metropolitana','802.7|Banda ancha','802.8|Fibra óptica','802.9|Datos y voz','802.10|Seguridad','<b>802.11</b>|<b>Inalámbricas</b>'])],
+['TCP, UDP y paquetes',P('<b>TCP/IP:</b> menos capas que OSI; confiable y entrega en orden. <b>UDP/IP:</b> no garantiza la entrega.')+T('Protocolos|Capas OSI',['FTP, Telnet, SMTP, NSP, SNMP|5–7','TCP y UDP|4','IP y redes IEEE 802 o X.25|1–3'])+P('Un <b>paquete</b> tiene <b>encabezado + datos + BCE</b> (control de error). El encabezado lleva origen, destino, número de mensaje y de paquete, reconocimiento y control. Pueden llegar desordenados; el destino los ordena.')]],
+q:[
+['Datos en ambos sentidos, pero por turnos:','Half-dúplex','Simplex','Full-dúplex','Como un walkie-talkie.'],
+['¿Qué capa OSI enruta paquetes?','Red','Transporte','Sesión','Es la capa 3.'],
+['¿Qué protocolo no garantiza la entrega?','UDP','TCP','Ambos la garantizan','UDP es no confiable.'],
+['¿Qué es 802.11?','Redes inalámbricas','Ethernet','Fibra óptica','Ethernet es 802.3.'],
+['¿Qué capa se encarga del cifrado y la compresión?','Presentación','Física','Red','Presentación transforma la representación de los datos.'],
+['¿Qué usan capas vecinas del mismo equipo?','Interfaces','Paquetes DNS','Hipervisores','Entre equipos, mismo nivel: protocolos.']]},
+{t:'Objetos, RPC y middleware',s:'¿Cómo se usa algo que está en otra máquina?',pg:'7–14, 38–43',w:'rpc',
+l:[
+['Protocolo, middleware y objetos',P('<b>Protocolo:</b> reglas y formatos; define la secuencia y el formato de los mensajes. Está en emisor y receptor y permite desarrollar componentes por separado.')+P('<b>Middleware:</b> intermediario que oculta diferencias y facilita programar.')+P('<b>Objeto distribuido:</b> vive en un servidor y el cliente invoca sus métodos. Tiene <b>estado</b> (datos), <b>métodos</b> (operaciones) e <b>interfaz</b> (acceso a los métodos). Según las diapositivas, estado e interfaz están en máquinas distintas.')],
+['Organización y tecnologías',P('Cliente → <b>Proxy</b> (misma interfaz que el objeto) → red → <b>Skeleton</b> → objeto.')+P('A diferencia del local, usa referencias, interfaces, acciones, excepciones y recolección de basura distribuidas o remotas.')+T('Tecnología|Clave',['RMI|Java: una máquina virtual llama métodos de otra; primer framework distribuido de Java','DCOM|Microsoft','CORBA|Grupo OMG; independiente del lenguaje'])],
+['Servidores y referencias',P('Un servidor de objetos no da un servicio específico por sí solo; lo dan sus objetos. Decide qué código y datos usar y si crea un hilo. Puede admitir una o varias formas de invocación y usar adaptadores.')+P('RMI usa <b>request-reply</b>, con semántica <b>al menos una vez</b> o <b>a lo sumo una vez</b>. En su diagrama participan cliente, servidor, rmiregistry y servidores web.')+P('<b>Referencia remota:</b> dirección de Internet, puerto, tiempo y número de objeto (32 bits cada uno) + interfaz.')],
+['RPC',P('Mecanismo <b>síncrono</b> (el cliente espera): pasa control y datos por la red, envía parámetros y devuelve un valor. Admite muchas solicitudes en paralelo y busca que lo remoto parezca local.')+P('<b>Stub del cliente:</b> sustituye al procedimiento remoto. <b>Stub del servidor:</b> sustituye al código que llama.')+P('<b>Marshalling:</b> empaquetar datos. <b>Unmarshalling:</b> desempaquetarlos.')+TIP('Recorre el viaje de una llamada abajo.')],
+['Middleware a fondo',L(['Distribuye datos y procesos en un sistema multitarea, red local, remota o Internet','Ofrece servicios de <b>desarrollo</b> y <b>administración</b>','Objetivo principal: <b>transparencia</b>','Está entre las aplicaciones y la plataforma','Apoya invocación remota, grupos, eventos, partición, colocación y recuperación de datos compartidos, replicación y multimedia en tiempo real'])]],
+q:[
+['¿Qué tecnología de objetos distribuidos es independiente del lenguaje?','CORBA','RMI','Un procedimiento local','CORBA facilita la interoperabilidad.'],
+['¿Cómo se llama empaquetar los parámetros?','Marshalling','Garbage collection','Balanceo','Los pone en forma secuencial para enviarlos.'],
+['¿Objetivo principal del middleware?','Transparencia','Reemplazar el hardware','Diseñar pantallas','Oculta la complejidad.'],
+['¿Quién representa al objeto en el lado del cliente?','Proxy','Skeleton','Hipervisor','El skeleton está del lado del servidor.'],
+['RPC, según el material, es un mecanismo…','Síncrono','Solo local','Sin parámetros','El cliente espera el valor de retorno.'],
+['¿Qué tecnología es de Java?','RMI','DCOM','SMB','DCOM es de Microsoft.']]},
+{t:'Integración y EAI',s:'¿Cómo se conectan los programas de una empresa?',pg:'47–61',
+l:[
+['La idea',P('Integrar es que las aplicaciones compartan <b>datos, recursos y procesos</b>, usando middleware. Reduce datos repetidos y automatiza.')+TIP('<b>Ejemplo:</b> al vender en la tienda web se actualiza el inventario y se gestiona el envío.')+P('<b>Enfoque 1:</b> código manual; lento y propenso a errores al crecer. <b>Enfoque 2:</b> solución empresarial sin código; más escalable.')],
+['Mecanismos y beneficios',T('Mecanismo|Clave',['API|Definiciones y protocolos entre programas (REST, gRPC)','Bus de eventos|Publicación y suscripción','Mensajería|HTTP, webhooks, JSON, XML','Sin código|Usuarios no técnicos crean flujos con API'])+P('La integración API une SaaS, ERP y software interno, automatiza cambios y permite una base de datos maestra.')+P('<b>Beneficios:</b> eliminar <b>silos</b> (datos aislados), automatizar y ver mejor los datos.')],
+['EAI',P('Tecnologías y procesos que intercambian información automáticamente sin grandes cambios al código o la base. Busca eliminar los silos que surgen cuando cada aplicación guarda una parte de los datos.')+P('<b>Importa porque:</b> elimina silos, da eficiencia, puede bajar gastos de TI, entrega datos en tiempo real y mejora la experiencia del cliente.')+P('<b>Usos:</b> pedidos (tienda, inventario, CRM), marketing (creativo y financiero), proyectos con recursos humanos.')],
+['4 tecnologías',T('Tecnología|Clave',['Punto a punto|De dos en dos; no escala','Radial|Eje central: 10 apps = 10 conexiones; visibilidad y administración','SOA|Servicios reutilizables, acoplamiento flexible. Servicios, registro y bus ESB','Microservicios|Amplían SOA; autónomos, base de datos y estado propios; API sin bus; ideales en la nube'])],
+['Consideraciones y consejos',L(['<b>Seguridad:</b> gobierno y cifrado en reposo y tránsito','<b>Escalabilidad:</b> horizontal = más nodos; vertical = más CPU o memoria','<b>Facilidad de uso</b>','<b>Complejidad:</b> bajarla con modularidad y acoplamiento flexible'])+P('<b>Para implementar:</b> planificar, usar estándares (XML, JSON, HTTP, SOAP), capacitar e involucrar a los empleados.')],
+['Ventajas, retos y soluciones',P('<b>Ventajas:</b> menos ingreso manual, visibilidad y control, eficiencia, colaboración.')+P('<b>Desafíos:</b> complejidad, interoperar con sistemas heredados o de terceros, resistencia al cambio.')+P('<b>Soluciones:</b> ESB, punto a punto, EAI a medida, middleware, microservicios, herramientas de terceros.')+P('La integración conecta CRM, finanzas, terceros, portales, comercio electrónico, almacén, sistemas heredados e inteligencia de negocios.')]],
+q:[
+['¿Qué es un silo de datos?','Datos aislados que no se comparten bien','Un cable de red','Un tipo de cifrado','La integración busca eliminarlos.'],
+['En integración radial, 10 aplicaciones usan…','10 conexiones','45 conexiones','1 conexión en total','Cada una se conecta con el eje.'],
+['¿Qué es escalar horizontalmente?','Agregar más nodos','Agregar memoria a un nodo','Quitar servicios','Vertical es dar más recursos a un nodo.'],
+['¿Qué usa un bus de servicio empresarial (ESB) en el material?','SOA','Simplex','DNS','ESB es un componente de SOA.'],
+['¿Qué tiene cada microservicio, según el material?','Su base de datos y estado','Una sola base compartida obligatoria','Dependencia total de los demás','Así se desarrolla y escala por separado.'],
+['¿Qué sistema usa un bus de eventos?','Publicación y suscripción','Solo turnos','Testigo en anillo','Recibe eventos y conecta componentes.']]},
+{t:'Servicios web',s:'¿Qué son SOAP, REST y sus estándares?',pg:'1–2, 62–79',w:'ws',
+l:[
+['La idea',P('Software accesible por red que permite a aplicaciones intercambiar datos con estándares. Es la <b>web para máquinas</b>: devuelve XML o JSON, no una página para personas. La diapositiva 2 destaca XML y HTTP.')+P('<b>Origen:</b> años 80, sistemas y lenguajes distintos; inicios de los 90, crecimiento de Internet, LAN y WAN. Residen en un servidor web. Hoy: móviles, web, nube y sistemas heredados.')+P('Valor principal: <b>interoperabilidad</b>. Facilitan software modular, mantenible y distribuido.')],
+['Requisitos y características',P('<b>4 requisitos:</b> accesible por red (normalmente HTTP), mensajes estándar (XML o JSON), autodescripción y localización automática.')+P('<b>3 características:</b> accesibilidad, interoperabilidad y protocolos abiertos.')],
+['SOAP y REST ★',T('|SOAP|REST',['Es|<b>Protocolo</b>|<b>Estilo arquitectónico</b>','Carácter|Formal y rígido|Ligero y flexible','Datos|XML|JSON, XML, HTML…','Transporte|HTTP, SMTP y otros|Métodos HTTP','Descripción|WSDL|Suele usar OpenAPI','Destaca en|Operaciones complejas, transacciones, seguridad|Sencillez y rapidez'])+P('REST: <b>GET</b> consulta, <b>POST</b> normalmente crea, <b>PUT</b> actualiza o reemplaza, <b>DELETE</b> elimina. Cada recurso tiene una <b>URI</b> (servicios RESTful).')+P('SOAP está respaldado por el W3C. Según las diapositivas, ambos admiten orientación a documentos o RPC.')],
+['Clasificación',T('Por|Tipos',['Mensaje|XML (SOAP) y JSON (común en REST)','Acceso|Públicos (APIs de redes sociales), privados (internos), híbridos (acceso controlado)','Arquitectura|Microservicios (independientes, por API) o monolíticos (una unidad: simples al inicio, difíciles de escalar)'])],
+['Cómo funciona',P('Sus 6 piezas: <b>cliente, servidor, protocolo, formato de datos, WSDL y UDDI</b>. Recorre el proceso abajo.')+TIP('WSDL es el <b>menú</b>, UDDI el <b>directorio</b> y SOAP el <b>sobre</b> del pedido.')],
+['Estándares',T('Estándar|Función',['XML|Marcado legible; cuesta más procesarlo','JSON|Datos ligeros y fáciles','HTTP / HTTPS|Transferencia web / con cifrado SSL/TLS','WSDL|Describe operaciones, parámetros y formatos','UDDI|Registra y descubre servicios','WS-Security|Firma y cifra mensajes SOAP','OAuth|Autoriza sin compartir contraseña','OpenID Connect|Autentica, sobre OAuth','XML-RPC|Llamadas remotas con XML sobre HTTP','gRPC|RPC con HTTP/2 y Protocol Buffers'])+P('XML reduce tiempo de desarrollo, pero rinde menos por convertir, validar y analizar. WSDL incluye espacios usados, interfaz y enlace con la implementación.')],
+['Ciclo de vida',P('Estados: <b>activo</b> y <b>obsoleto</b> (reemplazado o con reemplazo planificado).')+T('Fase|Qué se hace',['1 Planificación|Propósito, requisitos, casos de uso, metas','2 Diseño|Interfaz, protocolos, mensajes, documentación','3 Desarrollo|Programar, asegurar, pruebas unitarias','4 Pruebas|Funcionales, rendimiento, seguridad','5 Despliegue|Configurar, publicar, documentar, avisar','6 Operación y monitoreo|Disponibilidad, métricas, soporte','7 Mantenimiento|Corregir, parchar, mejorar, documentar','8 Desactivación|Avisar, dar alternativas, archivar, retirar'])+TIP('<b>Pla-Di-De-Pru-Des-Ope-Man-Desac</b>')]],
+q:[
+['Entre SOAP y REST, ¿cuál es un protocolo?','SOAP','REST','Monolítico','REST es un estilo arquitectónico.'],
+['¿Qué describe las operaciones de un servicio SOAP?','WSDL','UDDI','OAuth','UDDI sirve para registrar y descubrir.'],
+['¿Qué método REST se usa para consultar?','GET','DELETE','PUT','GET obtiene un recurso.'],
+['OAuth sirve principalmente para…','Autorizar','Describir servicios','Enrutar paquetes','Para autenticar está OpenID Connect.'],
+['¿Qué fase sigue al desarrollo?','Pruebas','Despliegue','Diseño','Primero se valida y luego se despliega.'],
+['Un servicio de uso interno de una empresa es…','Privado','Público','Híbrido','No es accesible públicamente.'],
+['¿Dónde registra el proveedor su WSDL?','En UDDI','En el DNS','En el skeleton','El consumidor lo localiza allí.']]},
+{t:'Mensajería SOAP y capas',s:'¿Cómo es el mensaje por dentro?',pg:'80–86',w:'soap',
+l:[
+['Marco de mensajería',P('Define cómo los mensajes se <b>empaquetan, envían, reciben y procesan</b> de forma eficiente y segura.')+P('El cliente envía una solicitud (método, URL, parámetros), el servidor la ejecuta y responde en XML o JSON. La diapositiva 80 cita SOAP o REST.')],
+['Marco SOAP',L(['<b>Envelope:</b> qué contiene, quién lo procesa y si es obligatorio','<b>Reglas de codificación:</b> cómo serializar datos','<b>Representación RPC:</b> cómo llamar procedimientos y obtener resultados'])+P('Las aplicaciones con SOAP deben ser <b>independientes del lenguaje</b>. En el diagrama, cliente y servicio usan SOAP y un analizador XML a través de un firewall; el servicio usa servidor web, de aplicaciones y base de datos.')],
+['Partes del mensaje',P('Toca cada parte del sobre abajo.')+P('La diapositiva 83 muestra Envelope, Header y Body. La 68 añade <b>Fault</b>.')],
+['Descripción de servicios',P('Aerolínea, agencia de viajes, hotel, central de reservas y organizador de congresos usan COBOL, CORBA, .NET o Java y aun así se comunican con servicios web.')],
+['Capas y MVC',T('Capa|Función',['Presentación|Lo que ve y usa la persona','Lógica de negocio|Reglas, cálculos, procesamiento','Acceso a datos|Consultas, cambios y mapeo de objetos a tablas'])+P('La <b>capa de servicio</b> une presentación y datos, separa la lógica de la infraestructura y oculta detalles. Se puede cambiar sin afectar a los demás.')+P('<b>MVC según las diapositivas:</b> Modelo = datos; Vista = presentación; Controlador = lógica de negocio.')]],
+q:[
+['¿Qué parte de SOAP es opcional?','Header','Body','Envelope','El Header añade información.'],
+['¿Dónde se informan los errores?','Fault','Vista','UDDI','Fault va dentro del Body.'],
+['¿Qué elemento es la raíz del mensaje?','Envelope','Body','Header','Es el sobre que contiene todo.'],
+['En MVC, según las diapositivas, el Controlador maneja…','La lógica de negocio','La presentación','Los cables de red','La Vista es la presentación.'],
+['¿Qué capa mapea objetos a tablas?','Acceso a datos','Presentación','Física','Maneja la persistencia.'],
+['¿Qué parte lleva los datos que se transmiten?','Body','Header','WSDL','El Body es el contenedor de datos.']]}
+];
+const W={
+cs:['Sigue una petición',[['1. El cliente pide','Tú tocas “ver mi pedido”. El cliente envía la solicitud.'],['2. El servidor recibe','Estaba esperando: es reactivo.'],['3. El servidor procesa','Busca los datos y hace el trabajo pesado.'],['4. Responde','Envía el resultado y vuelve a esperar. El cliente lo muestra.']]],
+osi:['Explora las capas OSI',[['7 Aplicación','Archivos, correo y servicios generales.'],['6 Presentación','Sintaxis, semántica, codificación, compresión y cifrado.'],['5 Sesión','Conexiones entre procesos, permisos, sincronización y token.'],['4 Transporte','Conexión de extremo a extremo y fragmentación.'],['3 Red','Enrutamiento de paquetes.'],['2 Enlace de datos','Tramas; control de tráfico, pérdidas, daños y duplicados.'],['1 Física','Transmisión de bits.']]],
+rpc:['El viaje de una llamada RPC',[['1. Llamada','El cliente llama a su stub.'],['2. Empaquetar','El stub hace marshalling y crea el mensaje.'],['3. Enviar','El mensaje viaja por TCP/IP o UDP/IP.'],['4. Desempaquetar','El stub del servidor hace unmarshalling.'],['5. Ejecutar','El servidor ejecuta el procedimiento.'],['6. Preparar respuesta','El resultado pasa al stub del servidor, que lo empaqueta.'],['7. Regresar','Vuelve por la red; el cliente lo desempaqueta y continúa.']]],
+ws:['Cómo se encuentra y usa un servicio SOAP',[['1. Publicar','El proveedor crea el WSDL y lo registra en UDDI.'],['2. Buscar','El consumidor localiza el servicio: ubicación y descripción.'],['3. Pedir','El consumidor envía una petición SOAP.'],['4. Ejecutar','El proveedor ejecuta y responde con SOAP.'],['5. Usar','El consumidor procesa la respuesta.']]],
+soap:['Abre el sobre SOAP',[['Envelope · obligatorio','La raíz o sobre que contiene el mensaje.'],['Header · opcional','Información sobre cómo procesarlo. Cliente y servidor acuerdan sus campos.'],['Body · obligatorio','Datos de la llamada o respuesta.'],['Fault · si hay error','Información del error. Va dentro del Body.']]]};
+const NOTES=['Erratas: lo correcto es <i>Remote Method Invocation</i> (p. 11), <i>User Datagram Protocol</i> (p. 35), gRPC (p. 50) y WSDL (p. 65). WSDL describe servicios; no es un lenguaje de programación.','p. 35: la fiabilidad y el orden los aporta TCP; IP solo no los garantiza.','p. 45: con SaaS normalmente usas una aplicación; acceder a infraestructura es IaaS.','p. 77: OAuth es de autorización; OpenID Connect añade autenticación.','p. 32: OSI es un modelo de referencia y también está publicado como norma ISO.','p. 80: en rigor REST no es un protocolo, como indica la p. 72.','p. 86: normalmente el controlador coordina peticiones y la lógica de negocio va en el modelo o la capa de servicio.'];
+const app=document.getElementById('app'),KEY='ruta-sw-v1';
+let S={read:{},best:{},exam:null};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const ORDER=[0,1,2,3,4,5,6];
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const done=i=>(S.best[i]||0)>=80;
+function el(html){app.innerHTML=html}
+function on(id,f){const e=document.getElementById(id);if(e)e.onclick=f}
+function go(h){if(location.hash==='#'+h)route();else location.hash=h}
+function home(){
+ const n=ORDER.filter(done).length,next=ORDER.find(i=>!done(i));
+ el(`<h1>Ruta de Servicios Web</h1><p>Tu examen en 7 estaciones. En cada una <b>aprendes</b>, <b>memorizas</b> y <b>practicas</b>. No necesitas saber nada antes.</p>
+ <div class="card"><b>${n} de 7 estaciones dominadas</b><div class="bar"><i style="width:${n/7*100}%"></i></div><p class="mut">Una estación se completa al acertar 80 % o más en su práctica.</p>
+ <button class="pri" id="cont">${next===undefined?'Hacer el simulacro final':'Estudiar estación '+(next+1)}</button></div>
+ <p class="mut">¿Poco tiempo? Empieza por las estaciones 6, 7, 1 y 2. Es una sugerencia porque son la base; no sé qué preguntará tu docente.</p>
+ <ol class="route">${B.map((b,i)=>`<li class="${done(i)?'done':''}"><span class="node">${done(i)?'✓':i+1}</span><button data-go="b${i+1}"><b>${b.t}</b><span class="mut">${b.s}${S.best[i]!==undefined?' · Mejor práctica: '+S.best[i]+' %':''}</span></button></li>`).join('')}</ol>
+ <div class="row"><button class="pri" data-go="simulacro">Simulacro final</button><button data-go="repaso">Repaso rápido</button></div>
+ ${S.exam!==null?`<p class="mut">Último simulacro: ${S.exam} %</p>`:''}`);
+ on('cont',()=>go(next===undefined?'simulacro':'b'+(next+1)));
+}
+const back='<button data-go="inicio">← Mapa</button>';
+function station(i){
+ const b=B[i];
+ el(`${back}<p class="mut" style="margin-top:14px">Estación ${i+1} de 7 · Diapositivas ${b.pg}</p><h2>${b.t}</h2><p>${b.s}</p>
+ <div class="tabs"><button id="t0">1. Aprende</button><button id="t1">2. Memoriza</button><button id="t2">3. Practica</button></div><section id="z"></section>`);
+ const z=document.getElementById('z');
+ const tab=k=>{[0,1,2].forEach(j=>document.getElementById('t'+j).setAttribute('aria-pressed',j===k));[learn,cards,practice][k]()};
+ [0,1,2].forEach(k=>on('t'+k,()=>tab(k)));
+ function learn(){
+  let p=Math.min(S.read[i]||0,b.l.length-1);
+  const draw=()=>{S.read[i]=p;save();const last=p===b.l.length-1;
+   z.innerHTML=`<div class="bar"><i style="width:${(p+1)/b.l.length*100}%"></i></div><p class="mut">Lección ${p+1} de ${b.l.length}</p><div class="card"><h3>${b.l[p][0]}</h3>${b.l[p][1]}</div>
+   <div class="row between"><button id="pv" ${p?'':'disabled'}>Anterior</button><button class="pri" id="nx">${last?'Memorizar →':'Siguiente'}</button></div>
+   ${b.w?'<div class="card" id="wg"></div>':''}`;
+   on('pv',()=>{p--;draw()});on('nx',()=>{if(last)tab(1);else{p++;draw()}});
+   if(b.w)widget(b.w);};
+  draw();
+ }
+ function cards(){
+  // las tarjetas salen de las preguntas: frente = pregunta, dorso = respuesta y razón
+  let deck=mix(b.q),flip=false,known=0;const total=deck.length;
+  const draw=()=>{
+   if(!deck.length){z.innerHTML=`<div class="card"><h3>Repasaste las ${total} tarjetas</h3><p>Ahora comprueba cuánto recuerdas.</p><button class="pri" id="p">Ir a practicar</button></div>`;on('p',()=>tab(2));return}
+   const c=deck[0];
+   z.innerHTML=`<p class="mut">Piensa la respuesta antes de girar. Sabidas: ${known} de ${total}</p><button class="flip ${flip?'back':''}" id="f">${flip?`<b>${c[1]}</b><br><span class="mut">${c[4]}</span>`:c[0]}<small>${flip?'Toca para ver la pregunta':'Toca para ver la respuesta'}</small></button>
+   ${flip?'<div class="row" style="margin-top:12px"><button id="again">Repetir después</button><button class="pri" id="ok">Ya la sé</button></div>':''}`;
+   on('f',()=>{flip=!flip;draw()});
+   on('again',()=>{deck.push(deck.shift());flip=false;draw()});
+   on('ok',()=>{deck.shift();known++;flip=false;draw()});};
+  draw();
+ }
+ function practice(){quiz(z,b.q,(pc)=>{S.best[i]=Math.max(S.best[i]||0,pc);save()},pc=>pc>=80?(i<6?['Siguiente estación','b'+(i+2)]:['Ir al simulacro','simulacro']):['Volver al mapa','inicio'])}
+ tab(0);
+}
+function widget(k){
+ const [title,steps]=W[k],g=document.getElementById('wg');let s=0;
+ const stepper=k!=='osi'&&k!=='soap';
+ const draw=()=>{
+  let list;
+  if(k==='soap'){const btn=j=>`<button aria-pressed="${s===j}" data-s="${j}">${steps[j][0]}</button>`;list=`<div class="env">${btn(0)}<div class="stack in">${btn(1)}${btn(2)}<div class="stack in">${btn(3)}</div></div></div>`}
+  else list=`<div class="stack">${steps.map((x,j)=>`<button aria-pressed="${s===j}" data-s="${j}">${x[0]}</button>`).join('')}</div>`;
+  g.innerHTML=`<h3>${title}</h3>${list}<div class="out" aria-live="polite"><b>${steps[s][0]}</b><br>${steps[s][1]}</div>${stepper?`<p style="margin:12px 0 0"><button id="ws">${s===steps.length-1?'Empezar de nuevo':'Paso siguiente'}</button></p>`:''}`;
+  g.querySelectorAll('[data-s]').forEach(e=>e.onclick=()=>{s=+e.dataset.s;draw()});
+  on('ws',()=>{s=(s+1)%steps.length;draw()});};
+ draw();
+}
+function quiz(z,qs,record,after){
+ const list=mix(qs);let n=0,score=0,fails=[];
+ const draw=()=>{
+  if(n===list.length){const pc=Math.round(score/list.length*100);record(pc);const [txt,dest]=after(pc);
+   z.innerHTML=`<div class="card"><h3>${score} de ${list.length} correctas (${pc} %)</h3><p>${pc>=80?'Muy bien. Lo dominas.':'Revisa tus fallos, explícalos en voz alta y repite.'}</p>
+   ${fails.length?'<h3>Para repasar</h3><ul>'+fails.map(q=>`<li>${q[0]}<br><b>${q[1]}</b>${q[5]?' <span class="mut">(estación '+q[5]+')</span>':''}</li>`).join('')+'</ul>':''}
+   <div class="row"><button id="re">Repetir</button><button class="pri" data-go="${dest}">${txt}</button></div></div>`;
+   on('re',()=>quiz(z,qs,record,after));return}
+  const q=list[n],o=mix([q[1],q[2],q[3]]);
+  z.innerHTML=`<p class="mut">Pregunta ${n+1} de ${list.length}</p><div class="card"><h3>${q[0]}</h3><div class="opts">${o.map((x,j)=>`<button data-o="${j}">${x}</button>`).join('')}</div><div id="fb" aria-live="polite"></div></div>`;
+  z.querySelectorAll('[data-o]').forEach(e=>e.onclick=()=>{
+   const hit=o[+e.dataset.o]===q[1];if(hit)score++;else fails.push(q);
+   z.querySelectorAll('[data-o]').forEach(x=>{x.disabled=true;if(o[+x.dataset.o]===q[1]){x.classList.add('good');x.textContent='✓ '+q[1]}});
+   if(!hit){e.classList.add('wrong');e.textContent='✗ '+o[+e.dataset.o]}
+   document.getElementById('fb').innerHTML=`<p><b>${hit?'Correcto.':'No era esa.'}</b> ${q[4]}</p><button class="pri" id="nq">${n===list.length-1?'Ver resultado':'Siguiente'}</button>`;
+   on('nq',()=>{n++;draw()});});
+ };
+ draw();
+}
+function exam(){
+ el(`${back}<h2 style="margin-top:14px">Simulacro final</h2><p>20 preguntas mezcladas de las 7 estaciones, al menos 2 de cada una. Son de práctica, creadas a partir de tus diapositivas; no son las de tu examen. Repiten preguntas de las prácticas.</p><section id="z"><button class="pri" id="st">Empezar</button></section>`);
+ on('st',()=>{
+  const all=B.map((b,i)=>mix(b.q).map(q=>[...q,i+1]));
+  const base=all.flatMap(a=>a.slice(0,2)),rest=mix(all.flatMap(a=>a.slice(2))).slice(0,6);
+  quiz(document.getElementById('z'),base.concat(rest),pc=>{S.exam=pc;save()},()=>['Volver al mapa','inicio']);});
+}
+function review(){
+ el(`${back}<h2 style="margin-top:14px">Repaso rápido</h2><p>Lee la columna izquierda, tapa la derecha y responde.</p><div class="card">${T('Si te preguntan|Piensa en',['Cliente / servidor|Pide / responde','Middleware|Intermediario y transparencia','RMI / DCOM / CORBA|Java / Microsoft / varios lenguajes','Proxy / skeleton|Lado cliente / lado servidor','TCP / UDP|Confiable / sin garantía','802.3 / 802.11|Ethernet / inalámbrica','SOAP / REST|Protocolo XML / estilo con HTTP','WSDL / UDDI|Describe / registra y descubre','SOA / microservicios|Servicios reutilizables / piezas autónomas','Horizontal / vertical|Más nodos / más recursos'])}</div>
+ <div class="card"><h3>Confirma con tu docente</h3><p class="mut">Estas aclaraciones vienen de conocimiento técnico general, no de tu PDF. Las lecciones y preguntas siguen mayormente las diapositivas.</p>${L(NOTES)}</div>`);
+}
+function route(){
+ const h=location.hash.slice(1),m=h.match(/^b([1-7])$/);
+ m?station(m[1]-1):h==='simulacro'?exam():h==='repaso'?review():home();
+ scrollTo(0,0);
+}
+app.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t)go(t.dataset.go)});
+addEventListener('hashchange',route);route();
+</script>
+
+</body></html>
