@@ -1,273 +1,182 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8">
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Estudio: Instrumentos de recolección de datos</title>
+<meta name="claude:search" content="Sitio de estudio con páginas separadas sobre instrumentos de recolección de datos, análisis e interpretación de resultados. Cada tema y cada concepto tiene su propia página con explicación y ejemplo, navegación para avanzar o regresar y práctica con casos reales y un juego de relacionar. Parecido a un curso en línea.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ruta de Infraestructuras Virtualizadas</title>
 <style>
-:root{--bg:#eef2f7;--card:#fff;--fg:#0f1f33;--mut:#51657d;--line:#c5d3e3;--acc:#1e40af;--onacc:#fff;--soft:#e1eaf6;--ok:#15803d;--oksoft:#dcf5e5;--bad:#b91c1c;--badsoft:#fde2e2;--tip:#fff3cd;--n2:#0f766e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1522;--card:#122136;--fg:#e6eef9;--mut:#9bb0c9;--line:#26405e;--acc:#6ea8ff;--onacc:#0b1522;--soft:#192e49;--ok:#6fd9a0;--oksoft:#143a29;--bad:#ff9a9a;--badsoft:#4a1c1c;--tip:#3d3516;--n2:#5eead4;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0b1522;--card:#122136;--fg:#e6eef9;--mut:#9bb0c9;--line:#26405e;--acc:#6ea8ff;--onacc:#0b1522;--soft:#192e49;--ok:#6fd9a0;--oksoft:#143a29;--bad:#ff9a9a;--badsoft:#4a1c1c;--tip:#3d3516;--n2:#5eead4;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
-body{margin:0;background:linear-gradient(180deg,var(--bg),var(--soft)) fixed;color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:760px;margin:auto;padding-block:20px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-weight:700;line-height:1.2;text-wrap:balance;margin:0 0 10px}h1{font-size:2rem;color:var(--acc)}h2{font-size:1.45rem}h3{font-size:1.12rem}
-p,ul{margin:0 0 12px}ul{padding-left:22px}.mut{color:var(--mut);font-size:.92rem}
-button{font:inherit;font-weight:600;color:var(--fg);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 16px;cursor:pointer}
-button:hover:not(:disabled){border-color:var(--acc)}button:disabled{cursor:default;opacity:.55}button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.pri{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.between{justify-content:space-between}
-.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 10px rgba(15,31,51,.08)}
-.bar{height:10px;background:var(--soft);border-radius:8px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--n2),var(--acc))}
-.big{display:grid;gap:12px;margin:16px 0}.big button{text-align:left;padding:16px 18px;border-radius:16px;border-width:2px;background:var(--soft)}.big b{display:block;font-size:1.2rem}.big .a{border-color:var(--acc)}.big .c{border-color:var(--n2)}
-.route{list-style:none;padding:0;margin:14px 0 22px}.route li{position:relative;padding-left:54px;margin-bottom:12px}
-.route li:not(:last-child)::after{content:"";position:absolute;left:18px;top:50px;bottom:-14px;border-left:3px dotted var(--line)}
-.node{position:absolute;left:0;top:12px;width:39px;height:39px;border-radius:50%;border:3px solid var(--acc);display:grid;place-items:center;font-weight:700;background:var(--card)}
-.done .node{background:var(--ok);border-color:var(--ok);color:#fff}.route button{width:100%;text-align:left;display:block}.route b{display:block}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0}.tabs button{padding:9px 4px}.tabs [aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
-.flip{width:100%;min-height:200px;font-size:1.2rem;padding:24px}.flip.back{background:var(--soft);border-color:var(--acc)}.flip small{display:block;color:var(--mut);margin-top:14px;font-size:.85rem;font-weight:500}
-.opts{display:grid;gap:10px;margin:14px 0}.opts button{text-align:left;font-weight:500}.opts .good{background:var(--oksoft);border-color:var(--ok)}.opts .wrong{background:var(--badsoft);border-color:var(--bad)}
-.lv{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 12px;border-radius:99px;background:var(--soft);color:var(--acc)}
-.chips2{display:flex;flex-wrap:wrap;gap:6px;min-height:50px;padding:8px;border:2px dashed var(--line);border-radius:12px;margin:8px 0}.chips2 button{padding:5px 11px;font-weight:500}.chips2.g{border-color:var(--ok);background:var(--oksoft)}.chips2.b{border-color:var(--bad);background:var(--badsoft)}
-.pool{border-style:solid;background:var(--soft)}
-.tw{overflow-x:auto;margin-bottom:12px}table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{background:var(--soft)}.tip{background:var(--tip);border-radius:12px;padding:10px 14px;margin:10px 0 0}
-</style></head>
-<body><main id="app"></main>
+:root{--bg:#f4f6fb;--card:#fff;--tx:#1d2433;--mu:#5b6478;--ac:#3b5bdb;--ac2:#e7ecff;--ok:#2b8a3e;--okb:#e6f6ea;--bad:#c92a2a;--badb:#fdeaea;--bd:#dde1ee;--sh:0 2px 10px rgba(30,40,80,.07);color-scheme:light;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151d;--card:#1b2030;--tx:#e8ebf5;--mu:#9aa3ba;--ac:#8fa8ff;--ac2:#242c4a;--ok:#69db7c;--okb:#14301c;--bad:#ff8787;--badb:#3a1818;--bd:#2c3350;--sh:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12151d;--card:#1b2030;--tx:#e8ebf5;--mu:#9aa3ba;--ac:#8fa8ff;--ac2:#242c4a;--ok:#69db7c;--okb:#14301c;--bad:#ff8787;--badb:#3a1818;--bd:#2c3350;--sh:none;color-scheme:dark}
+html{scroll-padding-top:70px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.bar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--bd);padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px}
+.in{max-width:820px;margin:auto}
+.brand{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.brand b{font-size:1rem}
+.brand span{color:var(--mu);font-size:.8rem;white-space:nowrap}
+.pbar{height:6px;background:var(--bd);border-radius:9px;margin-top:8px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--ac);transition:width .4s}
+.bc{font-size:.85rem;color:var(--mu);padding:14px 0 4px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.bc a{color:var(--ac);text-decoration:none}.bc a:hover{text-decoration:underline}
+.bc i{font-style:normal;opacity:.5}
+main{max-width:820px;margin:auto;padding:0 16px 48px}
+#app{animation:in .25s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:1.7rem;line-height:1.25;margin:10px 0 6px}
+h2{font-size:1.2rem;margin:0 0 6px}
+.lead{color:var(--mu);margin:0 0 16px}
+.tag{display:inline-block;background:var(--ac2);color:var(--ac);border-radius:8px;padding:2px 10px;font-size:.78rem;font-weight:600}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin:14px 0;box-shadow:var(--sh)}
+.tc{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px 16px;margin:10px 0;color:var(--tx);text-decoration:none;box-shadow:var(--sh);transition:.15s}
+.tc:hover{border-color:var(--ac);transform:translateX(3px)}
+.tc .n{flex:none;width:38px;height:38px;border-radius:10px;background:var(--ac2);color:var(--ac);display:grid;place-items:center;font-weight:700}
+.tc.ok .n{background:var(--okb);color:var(--ok)}
+.tc .t{flex:1;min-width:0}
+.tc h3{margin:0;font-size:1rem}
+.tc small{color:var(--mu)}
+.tc .ch{color:var(--mu);font-size:1.3rem}
+.mini{height:5px;background:var(--bd);border-radius:9px;margin-top:6px;overflow:hidden}
+.mini i{display:block;height:100%;background:var(--ok)}
+.ex{background:var(--okb);border-left:4px solid var(--ok);border-radius:10px;padding:12px 14px;margin-top:14px}
+.def{font-size:1.08rem}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.btn{display:inline-block;border:0;background:var(--ac);color:var(--bg);border-radius:10px;padding:10px 18px;font:inherit;cursor:pointer;text-decoration:none}
+.btn.alt{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.btn:hover{filter:brightness(.95)}
+.step{font-size:.85rem;color:var(--mu)}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:11px 14px;font:inherit;cursor:pointer}
+.opt:hover{border-color:var(--ac)}
+.opt.ok,.m.ok{background:var(--okb);border-color:var(--ok)}
+.opt.no,.m.no{background:var(--badb);border-color:var(--bad)}
+.fb{margin-top:10px;color:var(--mu);font-size:.93rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.m{display:block;width:100%;margin-bottom:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:10px;font:inherit;cursor:pointer;text-align:left}
+.m.sel{border-color:var(--ac);background:var(--ac2)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="in"><div class="brand"><b>📚 Instrumentos de recolección de datos</b><span id="pt"></span></div><div class="pbar"><i id="pg"></i></div></div></div>
+<main><div class="bc" id="bc"></div><div id="app"></div></main>
 <script>
-const D=[[
-"Problema histórico|Un servidor físico por aplicación, con solo 10%–15% de uso de CPU y RAM",
-"Informática verde (déficit)|Alto consumo eléctrico y carga térmica en la refrigeración de precisión",
-"Virtualización|Un monitor de VM abstrae el hardware host y entrega recursos a VMs aisladas",
-"Shadow Page Tables y Balloon Driver|Técnicas de memoria que permiten el sobrecompromiso de RAM",
-"Sobrecompromiso (overcommit)|Dar a las VMs más RAM virtual de la que existe físicamente",
-"Sustrato físico x86|Servidores, almacenamiento y redes que son la base de toda la pila",
-"Las 3 capas de la arquitectura|Hipervisor, virtualización (VMs y contenedores) y orquestación/gestión",
-"Procesamiento paralelo|División eficiente de tareas y asignación dinámica de núcleos y almacenamiento"
-],[
-"Hipervisor Tipo 1|Nativo o bare-metal: se instala directo en el hardware. Ej: ESXi, Hyper-V, Proxmox",
-"Hipervisor Tipo 2|Alojado: corre como aplicación sobre un SO, con mayor latencia. Ej: VirtualBox",
-"Uso del Tipo 1|Data centers corporativos y nube (IaaS)",
-"Uso del Tipo 2|Laboratorios universitarios, estaciones de desarrollo y pruebas QA",
-"Anillo 3|Nivel de privilegio donde se ejecutan las aplicaciones",
-"Anillo 0|Nivel donde el sistema operativo asume el control absoluto",
-"Anillo -1|Nivel del hipervisor, bajo el SO, creado por Intel VT-x y AMD-V",
-"Traducción binaria|Técnica lenta que se usaba cuando el SO invitado chocaba con el hipervisor",
-"Intel VT-x y AMD-V|Virtualización asistida por hardware que agrega el Anillo -1"
-],[
-"Framework de Kusnetzky|Modelo de 7 capas cuya unión da como resultado el SDDC",
-"Las 7 capas de Kusnetzky|Acceso, aplicaciones, procesamiento, red, almacenamiento, gestión y seguridad",
-"Capa 1: Acceso|VDI y dispositivos",
-"Capa 4: Red|SDN y VPN",
-"Capa 5: Almacenamiento|SAN y SDS",
-"Capa 6: Gestión|Monitoreo y orquestación, con herramientas como Nagios y vROps",
-"Capa 7: Seguridad|Inspección entre VMs (inter-VM)",
-"SDDC|Centro de datos definido por software: cada recurso físico es abstracto y elástico",
-"VDI|Escritorio virtual: el procesamiento ocurre 100% en servidores centrales. Ej: Citrix, VMware Horizon",
-"Flujo de VDI|El thin client envía teclas y ratón; el data center devuelve píxeles vía broker de conexiones"
-],[
-"Consolidación extrema|Menos CAPEX y menos espacio en racks del data center",
-"Aprovisionamiento ágil|Clones desde plantillas maestras en segundos, ideal para DevOps",
-"Resiliencia continua|Las VMs son archivos replicables y respaldables en caliente",
-"Huella verde (Green IT)|Menor consumo eléctrico y menor carga térmica",
-"IaaS|Te dan terreno y cimientos; tú administras SO y apps. Ej: AWS EC2, Azure",
-"PaaS|Casa amoblada: solo programas tu código. Ej: Google App Engine, Red Hat OpenShift",
-"SaaS|Hotel todo incluido: uso inmediato sin gestión técnica. Ej: Office 365, Zoom, WhatsApp",
-"Broadcom compra VMware|Elimina las licencias perpetuas e impone suscripciones obligatorias (VVF/VCF)",
-"Límite mínimo de licenciamiento|72 núcleos por procesador físico",
-"Aumento de costos post-Broadcom|De 4x a 5x en infraestructuras medianas, con riesgo de Vendor Lock-in",
-"Nutanix AHV|El rey de la simplicidad HCI, con hipervisor gratuito",
-"Microsoft Hyper-V / Azure Stack HCI|El refugio corporativo, incluido en Windows Server; requiere hardware compatible",
-"Proxmox VE|Rebelión open source: Debian + KVM + LXC + Ceph, sin impuestos comerciales",
-"Red Hat OpenShift|Integra VMs completas (KVM) con contenedores nativos Kubernetes",
-"Alta disponibilidad virtual (vMotion)|La VM migra en caliente sin perder la conexión del usuario",
-"Directrices del futuro|Adoptar SDDC, resistir el monopolio y evolucionar hacia Kubernetes"
-],[
-"Cambio de paradigma|Pasar de 10%–15% de uso del hardware a más de 80% con infraestructura virtualizada",
-"Desafío 1: VM Sprawl|Expansión descontrolada que genera servidores zombis",
-"Ciclo del VM Sprawl|Solicitud rápida, uso activo y abandono (máquina zombi)",
-"Impacto de los zombis|Monopolizan SAN/NAS, consumen licencias y quedan sin parches (brecha de seguridad)",
-"Solución 1: Gobierno de TI|Aprobación y cuotas, auditoría y monitoreo, y destrucción programada",
-"Indicador de VM zombi|CPU menor a 5% durante 30 días continuos",
-"Desafío 2: Vecino ruidoso|Una VM acapara CPU, RAM e IOPS y asfixia al resto del clúster",
-"Solución 2: QoS|Reservas (recursos garantizados) y límites (topes máximos)",
-"Ballooning|Obliga a VMs inactivas a liberar memoria hacia el disco de intercambio (swap)",
-"Desafío 3: VDI Boot Storm|300 teletrabajadores inician sesión a las 8:00 AM y el escritorio tarda 15 minutos",
-"Causa del boot storm|Cuello de botella de E/S (IOPS de disco) que colapsa el hipervisor",
-"VDI persistente|Una VM única por usuario: alto consumo de SAN, actualizaciones lentas, más tormentas de E/S",
-"VDI no persistente|Clonación desde imagen dorada; ahorra almacenamiento y permite parches instantáneos",
-"Síntoma: almacenamiento al 98%|Causa VM Sprawl; solución: auditoría de ciclo de vida y caducidad automática",
-"Síntoma: BD crítica se congela al azar|Causa vecino ruidoso; solución: ajustar reservas y límites",
-"Síntoma: colapso a horario fijo (8:00 AM)|Causa boot storm; solución: VDI no persistente y optimización de IOPS",
-"Edge computing (SuperMercados Sur)|15 sucursales con servidores locales; se resuelve con panel central, contenedores o hiperconvergencia"
-],[
-"Seguridad perimetral|Mecanismos que controlan el acceso e intentan detectar y prevenir intrusiones",
-"Objetivos de la seguridad perimetral informática|Soportar ataques externos, detectar y alertar, segmentar sistemas, filtrar y bloquear tráfico",
-"Ejemplos de seguridad perimetral física|CCTV, vallas, alumbrado, detectores de movimiento y alarmas",
-"Firewall|Acepta o deniega tráfico según reglas, a nivel de red (IP) o de aplicación (protocolo)",
-"IDS/IPS|Inspeccionan el tráfico por firmas conocidas o patrones anómalos para detectar o prevenir intrusiones",
-"Honeypot|Sistema señuelo que atrae ataques para analizarlos y desviar al atacante de los sistemas críticos",
-"Sistema anti-DDoS|Aprende el tráfico normal (líneas base) y bloquea las desviaciones durante un ataque",
-"Pasarelas antivirus y antispam|Filtran el correo malicioso antes de que llegue a los destinatarios",
-"Las 5 plataformas perimetrales|Firewalls, IDS/IPS, honeypots, anti-DDoS y pasarelas antivirus/antispam",
-"Soluciones de la Tarea 1|Firewall, WAF, NAC, IDS/IPS y UTM"
-],[
-"Malware|Virus, gusanos, troyanos y programas que acceden sin autorización y causan efectos no deseados",
-"Evolución del malware|Clásicos, gusanos, lucro con troyanos bancarios y, desde 2010, ataques dirigidos",
-"Botnet (red zombi)|Red de equipos infectados que el atacante controla a la vez para vender servicios",
-"Rogueware o fakeAV|Falsas soluciones de seguridad, como antivirus falsos",
-"Ransomware (criptovirus)|Cifra los archivos del equipo y pide un rescate económico",
-"Virus|Infectan otros archivos ejecutables (.exe, .com, .bat) cuando se ejecutan",
-"Gusano|Hace el máximo de copias de sí mismo para propagarse y no infecta otros programas",
-"Troyano o backdoor|Código con puerta trasera que permite administración remota no autorizada",
-"Método de infección: vulnerabilidades|Aprovechar fallos del SO o programas; se evita actualizando periódicamente",
-"Método de infección: ingeniería social|Abuso de confianza para que el usuario ejecute una acción fraudulenta",
-"Dispositivos extraíbles|Los gusanos se copian en USB y se ejecutan con la ejecución automática",
-"Cookies maliciosas|Registran la actividad del usuario para capturar datos o vender hábitos de navegación",
-"Antimalware|Programa diseñado para detectar, bloquear y eliminar código malicioso",
-"Variantes de antivirus|De escritorio, en línea (Panda), de ficheros en línea (Hispasec) y portable (AVG)",
-"ClamAV y ClamTK|Antivirus en Linux: freshclam actualiza y clamscan -r -i /home escanea",
-"Síntomas de infección|Equipo lento, apagados, ventanas emergentes, programas desinstalados y antivirus desactivado",
-"Medidas de seguridad en hosting web|FTPS o SFTP, contraseñas fuertes, doble factor, actualizar el CMS y hacer backups",
-"Autenticación de dos factores|Pide un código extra (ej. Google Authenticator) tras usuario y contraseña",
-"Prevención basada en software|Antivirus actualizado, firewall activo, SO y programas al día",
-"Principio de mínimo privilegio|Crear usuarios con los permisos mínimos necesarios"
-],[
-"Criptografía|Arte de escribir con clave secreta; del griego kryptós (oculto) y gráphein (escribir)",
-"Objetivos de la criptografía|Secreto en la comunicación, autenticidad en doble sentido y mensaje sin modificar en tránsito",
-"Confidencialidad|Solo el emisor y el receptor pueden ver el mensaje",
-"Integridad|El mensaje no fue modificado durante el tránsito",
-"No repudio|Evita que quien envió el mensaje niegue haberlo hecho",
-"Buen sistema de cifrado|Esfuerzo acorde a la seguridad, claves y algoritmo sencillos, errores que no se propagan",
-"Tamaño del mensaje cifrado|No debe superar el tamaño del mensaje original",
-"Temario 1.4 Criptografía|Introducción, tipos, aplicaciones de clave pública y de clave privada"
-]];
-const C=[
-"Tu almacenamiento SAN está al 98% y nadie justifica las VMs|Es VM Sprawl (servidores zombis)|Es el efecto vecino ruidoso|Es un boot storm|Es traducción binaria",
-"Una base de datos crítica se congela al azar|Efecto vecino ruidoso: ajustar reservas y límites|VM Sprawl|Ransomware|Un honeypot mal ubicado",
-"A las 8:00 AM, 300 escritorios tardan 15 minutos en cargar|Cuello de botella de E/S (IOPS) por boot storm|Falta de licencias de Office|Un virus en el correo|El Anillo -1 apagado",
-"¿Qué política evita VMs abandonadas?|Aprobación, cuotas y caducidad automática|Comprar más almacenamiento SAN|Subir el límite de RAM de todas|Desactivar el firewall",
-"Una VM lleva 30 días con CPU menor a 5%|Es candidata a servidor zombi|Es un vecino ruidoso|Es un ransomware|Es un honeypot",
-"Una VM migra en caliente sin que el usuario pierda la conexión|Alta disponibilidad virtual (vMotion)|Traducción binaria|Backup en frío|Clonación de imagen dorada",
-"Tras la compra de VMware por Broadcom, quieres evitar el Vendor Lock-in|Evaluar Proxmox, Nutanix AHV o Hyper-V|Comprar el paquete VCF completo|Volver a un servidor por aplicación|Usar solo hipervisores Tipo 2",
-"Quieres atraer atacantes para estudiarlos|Un honeypot|Un firewall de red|Un antispam|Una copia de seguridad",
-"Un VDI persistente colapsa con las tormentas de inicio|Pasar a VDI no persistente con imagen dorada|Dar más RAM a cada usuario|Apagar el hipervisor|Instalar más cookies",
-"Necesitas un laboratorio universitario para pruebas rápidas|Hipervisor Tipo 2, como VirtualBox|Hipervisor Tipo 1 en un data center|Un clúster IaaS|Un servidor por aplicación",
-"Llega tráfico masivo anómalo contra tu web|Un sistema anti-DDoS con líneas base|Un backup semanal|Una cookie|Un antivirus de escritorio",
-"Quieres monitorear 15 sucursales desde un solo panel|Administración unificada central, con contenedores o hiperconvergencia|Visitar cada sucursal|Un servidor por aplicación|Un VDI persistente por sucursal",
-"Tu equipo va lento, salen ventanas emergentes y el antivirus se desactivó|Posible infección por malware|Falla de la impresora|Exceso de RAM|Un anillo mal configurado",
-"Un correo con adjunto llega de un remitente desconocido|No abrirlo y filtrarlo con la pasarela antispam|Abrirlo para revisar|Reenviarlo a todos|Guardarlo en el escritorio",
-"El emisor niega haber enviado un mensaje|Se necesita no repudio|Se necesita menos RAM|Se necesita un firewall de red|Se necesita un SDDC"
+var T=[
+{t:"Introducción",g:"Diap. 2",i:[
+["Recolección","Obtener la información relevante mediante instrumentos adecuados y acordes con los objetivos del estudio.","Aplicar un cuestionario a 100 estudiantes sobre cuántas horas usan el celular."],
+["Análisis","Organizar y examinar los datos para identificar patrones, relaciones y diferencias.","Calcular que el 65 % de los encuestados usa el celular más de 5 horas al día."],
+["Interpretación","Explicar qué significan los hallazgos y cómo se relacionan con la teoría, los objetivos y el contexto.","Concluir que ese uso intensivo coincide con estudios previos y sugiere riesgo de dependencia."],
+["Por qué van juntas","Son etapas que se complementan: sin buen instrumento, análisis riguroso e interpretación fundamentada, las conclusiones pierden solidez.","Un cuestionario mal hecho da datos malos, aunque el análisis estadístico sea perfecto."]]},
+{t:"Técnica vs instrumento",g:"Diap. 3",i:[
+["Técnica","Es el procedimiento general: responde ¿cómo se obtienen los datos?","Encuesta, entrevista, observación, grupo focal, análisis documental."],
+["Instrumento","Es el recurso específico: responde ¿con qué se registran los datos?","Cuestionario, guía de entrevista, lista de cotejo, ficha de registro."],
+["Encuesta → Cuestionario","La encuesta es la técnica y el cuestionario es el formato con las preguntas.","Un formulario de Google Forms con 15 preguntas."],
+["Entrevista → Guía","La entrevista usa una guía o guion que orienta las preguntas.","Un guion de 8 preguntas para entrevistar a un jefe de TI."],
+["Observación → Lista de cotejo","La observación se registra con una guía de observación o lista de cotejo.","Marcar presente/ausente si cada estudiante usa el casco en el laboratorio."],
+["Grupo focal → Guía de discusión","El grupo focal se conduce con una guía de discusión.","Temas guía para conversar con 8 usuarios sobre una app nueva."],
+["Análisis documental → Ficha","Se extrae la información de documentos con una ficha o matriz de análisis.","Una matriz que resume 10 normativas de seguridad informática."]]},
+{t:"Tipos de instrumentos",g:"Diap. 4",i:[
+["Cuestionario","Preguntas cerradas, abiertas o mixtas. Se usa mucho en estudios cuantitativos y descriptivos.","¿Con qué frecuencia usa VPN? a) Nunca b) A veces c) Siempre."],
+["Escala de actitudes","Mide el grado de acuerdo o valoración, por ejemplo con la escala Likert.","“Me siento seguro en la red de la empresa”: de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo)."],
+["Guía de entrevista","Orienta la conversación; puede ser estructurada, semiestructurada o abierta.","Semiestructurada: preguntas base, pero puedes profundizar según la respuesta."],
+["Guía de observación","Registra conductas, eventos o características; puede incluir indicadores presente/ausente.","Anotar si los empleados bloquean su pantalla al levantarse."],
+["Tests estandarizados","Miden aspectos específicos y cuentan con validación y normas de aplicación.","Una prueba psicológica o un examen de nivel de inglés reconocido."],
+["Ficha de análisis documental","Extrae y organiza información de documentos, reportes, normativas o bases de datos.","Resumir en una tabla los hallazgos de 5 informes de auditoría."]]},
+{t:"Calidad del instrumento",g:"Diap. 5",i:[
+["Validez","El instrumento mide realmente lo que pretende medir.","Un test que dice medir inglés pero solo evalúa matemáticas no es válido."],
+["Confiabilidad","Produce resultados consistentes al aplicarse en condiciones similares.","Una balanza que marca 70 kg hoy y 85 kg mañana, sin cambios, no es confiable."],
+["Objetividad","Los resultados no dependen de quién aplica o califica el instrumento.","Una prueba de opción múltiple da la misma nota sin importar quién la corrija."],
+["Validez de contenido","Se comprueba con juicio de expertos que revisan si los ítems cubren bien el tema.","Tres docentes revisan tu cuestionario antes de aplicarlo."],
+["Validez de constructo","Analiza la relación entre los indicadores y los conceptos teóricos.","Verificar que las preguntas sobre “estrés” realmente reflejen el concepto de estrés."],
+["Validez de criterio","Compara el instrumento con un criterio externo.","Comparar tu test nuevo con un test ya reconocido que mide lo mismo."],
+["Alfa de Cronbach","Estima la consistencia interna de los ítems; ≥ 0,70 suele considerarse aceptable.","Un alfa de 0,82 indica que los ítems miden de forma consistente; 0,45 sería insuficiente."],
+["Deseabilidad social","Sesgo: la gente responde lo que queda bien, no lo que realmente piensa.","Decir que siempre usas contraseñas seguras aunque no sea cierto."],
+["Reactividad del observado","Limitación: las personas actúan distinto cuando saben que las observan.","Los empleados cumplen todas las normas el día que llega el observador."]]},
+{t:"Análisis de datos",g:"Diap. 6",i:[
+["Qué es el análisis","Examinar, organizar y transformar la información recolectada para responder las preguntas de investigación o contrastar hipótesis.","Pasar 100 cuestionarios llenos a una tabla de resultados que responde tu pregunta."],
+["Análisis cuantitativo","Trabaja con datos numéricos: frecuencias, porcentajes, medidas estadísticas, pruebas de hipótesis, correlaciones, regresión o ANOVA. Busca cuantificar y analizar relaciones.","¿Hay relación entre las horas de estudio y la nota final? Se calcula una correlación."],
+["Análisis cualitativo","Trabaja con textos, narraciones, imágenes o audios para comprender experiencias y significados. Usa análisis temático, de contenido o del discurso, con codificación y categorías.","Codificar entrevistas a docentes para ver cómo viven las clases virtuales."],
+["Cómo elegir el enfoque","Depende del tipo de información y de las preguntas que busca responder el estudio. Ninguno es mejor, responden cosas distintas.","“¿Cuántos?” → cuantitativo. “¿Cómo lo viven?” → cualitativo."]]},
+{t:"Procesamiento y herramientas",g:"Diap. 7",i:[
+["1. Limpieza","Detectar datos faltantes, inconsistencias y valores atípicos.","Una encuesta con edad “250” o una respuesta en blanco."],
+["2. Codificación","Asignar códigos numéricos o etiquetas temáticas.","Sí = 1, No = 2; o la etiqueta “miedo a la tecnología” en una entrevista."],
+["3. Organización","Crear matrices de datos o sistemas de códigos.","Una hoja de Excel con una fila por persona y una columna por pregunta."],
+["4. Tabulación","Resumir la información en tablas y matrices.","Una tabla con cuántas personas eligieron cada opción."],
+["Software cuantitativo","SPSS, R/RStudio, Jamovi, Excel y Python (pandas, scipy).","Usar pandas para limpiar la base y scipy para una prueba estadística."],
+["Software cualitativo","NVivo, ATLAS.ti, MAXQDA y Taguette, para codificar y organizar texto.","Subir entrevistas a NVivo y agrupar los códigos en categorías."],
+["Tablas y criterio","Tablas y gráficos con títulos claros, unidades y fuentes. El software no sustituye el criterio del investigador.","El programa calcula, pero tú decides qué prueba usar y qué significa el resultado."]]},
+{t:"Interpretación",g:"Diap. 8",i:[
+["Qué es interpretar","Explicar qué significan los hallazgos y relacionarlos con los objetivos, el marco teórico, estudios previos y el contexto.","No basta decir “el 72 %…”, hay que explicar por qué importa."],
+["Análisis vs interpretación","Análisis: ¿qué se encontró? Interpretación: ¿qué significa? Sin confundir datos con opiniones.","Análisis: “El 72 % no usa contraseñas seguras”. Interpretación: “Hay poca cultura de ciberseguridad, como en estudios previos”."],
+["Los 5 pasos","1) Organizar los hallazgos según los objetivos. 2) Describir resultados con tablas, gráficos o citas. 3) Compararlos con la teoría y estudios previos. 4) Valorar su alcance (método, muestra, sesgos). 5) Establecer implicaciones y futuras líneas de investigación.","Paso 4: reconocer que la muestra fue solo de una carrera y no de toda la universidad."]]},
+{t:"Conclusiones",g:"Diap. 9",i:[
+["Instrumentos","Deben elegirse y elaborarse según los objetivos del estudio, y ser válidos, confiables y objetivos.","Si tu objetivo es medir opiniones, un cuestionario con escala Likert encaja."],
+["Análisis","Transforma la información recolectada en evidencia organizada, por vía cuantitativa o cualitativa.","De 100 respuestas sueltas a una tabla con porcentajes."],
+["Interpretación","Da significado a los hallazgos al relacionarlos con los objetivos, el marco teórico y el contexto.","Explicar el resultado usando lo que dicen otros autores."],
+["Articulación","Recolección, análisis e interpretación deben ir articuladas para obtener conclusiones fundamentadas y confiables.","Si una de las tres falla, la conclusión se debilita."]]}
 ];
-const PM=[
-"Si un equipo de desarrollo requiere subir el código de una aplicación web sin gestionar parches del sistema operativo ni la infraestructura, ¿qué modelo Cloud se debe seleccionar?|PaaS (Plataforma como Servicio)|Bare-Metal Housing|SaaS (Software como Servicio)|IaaS (Infraestructura como Servicio)|En PaaS el proveedor gestiona servidores, red y parches del SO; el equipo solo sube su código (Google App Engine, Red Hat OpenShift).",
-"¿Cuál es una característica del modelo VDI no persistente?|El escritorio virtual se destruye o vuelve a su estado original (Gold Image) cada vez que el usuario cierra sesión|Requiere que el usuario tenga hardware cliente de alta gama para procesar los datos|No consume ancho de banda porque funciona completamente offline|Cada usuario tiene almacenamiento dedicado e inalterable donde instala sus aplicaciones permanentemente|Cada sesión es un clon de la imagen maestra: ahorra almacenamiento, agiliza parches y evita fugas de datos. Lo permanente corresponde al modelo persistente.",
-"¿Qué riesgo crítico de seguridad existe si el canal de hipervisión carece de parches?|VM Escape: un atacante vulnera el aislamiento de la VM invitada y ejecuta código malicioso en el hipervisor host|Falta de compatibilidad con cables de red antiguos como Cat5|Desmagnetización espontánea del chasis de los servidores blade|Bloqueo por software de los puertos USB de los ratones ópticos|Un hipervisor sin parches permite romper el aislamiento y comprometer el host y todas las VMs alojadas.",
-"En Edge Computing, ¿por qué los contenedores se adaptan mejor que las VMs tradicionales?|Comparten el kernel del SO del host, por lo que son más ligeros y rápidos de desplegar en hardware limitado|Automatizan el mantenimiento físico limpiando los ventiladores del rack|Incluyen un hipervisor Tipo 1 incrustado en cada imagen|Garantizan aislamiento total que impide cualquier comunicación externa|Las VMs requieren un SO invitado completo por instancia; los contenedores reutilizan el kernel del host.",
-"¿Qué control obligatorio ayuda a mitigar el VM Sprawl?|Un flujo formal de ciclo de vida con fechas de expiración obligatorias y aprobación técnica previa de creación|Duplicar semanalmente la RAM de todas las VMs|Prohibir el uso de contenedores Docker o Kubernetes|Exigir contraseñas de más de cincuenta caracteres a los usuarios de VDI|Gobierno de TI: aprobación y cuotas, auditorías de uso y caducidad automática de VMs inactivas.",
-"En un Boot Storm de VDI, ¿qué componente sufre típicamente el mayor cuello de botella?|El almacenamiento (discos), por la enorme demanda de IOPS|Las fuentes de alimentación redundantes|La caché L1 de los thin clients|Las controladoras de pantalla de los usuarios remotos|Cientos de inicios simultáneos disparan lecturas y escrituras que superan el límite de E/S del hipervisor.",
-"En una migración en vivo (vMotion) entre dos hosts, ¿qué recurso debe compartirse necesariamente?|Un almacenamiento centralizado (SAN o NAS) accesible por ambos hosts|El mismo número de serie de la placa base|Un cable serial entre los monitores de los operadores|Una licencia libre sin cifrado que deshabilite los firewalls|Por red solo viaja el estado de memoria y CPU; los discos virtuales permanecen en el almacenamiento compartido.",
-"¿Cómo opera el balloon driver dentro del SO invitado?|Se infla para reclamar páginas de memoria inactivas y devolverlas al hipervisor|Bloquea procesos sospechosos en el kernel del host|Infla los paquetes de red para reducir la latencia|Comprime en tiempo real los discos virtuales|Es la técnica del Memory Overcommit: el hipervisor reasigna la RAM liberada a otras VMs.",
-"¿Qué entorno de código abierto gestiona KVM y contenedores LXC a la vez?|Proxmox Virtual Environment (PVE)|Microsoft Virtual Notepad Enterprise|Cisco Packet Tracer Core|Oracle Database Engine Local|Proxmox VE se basa en Debian e integra KVM, LXC y almacenamiento hiperconvergente con Ceph.",
-"¿Qué herramienta de VMware vSphere optimiza recursos en tiempo real y prevé cuellos de botella?|vRealize Operations (vROps)|Windows Task Manager Local|GParted Virtual Client|Apache HTTP Engine Server|vROps aporta telemetría y analítica predictiva en la capa de gestión del entorno VMware.",
-"¿A qué se refiere el efecto Vecino Ruidoso (Noisy Neighbor) en un entorno multitenant?|Una VM consume en exceso recursos compartidos (ancho de banda, IOPS) y degrada a otras VMs del mismo host|Avisos sonoros del hipervisor ante contraseñas fallidas|Interferencia electromagnética de radios cercanas|Ruido acústico de ventiladores dañados en un rack vecino|Una instancia anómala acapara CPU, RAM o IOPS y provoca contención en el servidor físico."];
-const PT=[
-"El Dynamic Resource Scheduling (DRS) balancea automáticamente las cargas entre los hosts de un clúster migrando VMs según el consumo de CPU y memoria.|1|DRS supervisa CPU y memoria y redistribuye las VMs con migraciones en vivo (vMotion).",
-"La arquitectura hiperconvergente (HCI) unifica cómputo, almacenamiento y redes en un bloque de hardware administrado por software.|1|Ej: Nutanix AHV, Azure Stack HCI, Proxmox VE con Ceph; se gestiona desde un único plano de control.",
-"El VM Sprawl es la creación descontrolada de VMs que quedan abandonadas y consumen recursos innecesarios.|1|Son los servidores zombis: acaparan SAN/NAS, RAM y licencias, y quedan sin parches.",
-"Un snapshot de VM es una copia de respaldo completa y de larga duración que reemplaza a los sistemas de backup empresarial.|0|Solo captura el estado en un instante para reversiones rápidas; abierto mucho tiempo degrada la E/S y no protege ante fallos de hardware.",
-"Las VPN permiten establecer túneles cifrados para la transmisión de datos.|1|Crea un túnel cifrado sobre una red pública, con confidencialidad e integridad."];
-const PA=[...PM.map(s=>{const a=s.split("|");return{k:"m",p:a[0],ok:a[1],w:a.slice(2,5),e:a[5]}}),...PT.map(s=>{const a=s.split("|");return{k:"t",p:a[0],v:a[1]=="1",e:a[2]}})];
-const TOP=["Virtualización base","Hipervisores y anillos","Capas, SDDC y VDI","Beneficios, nube y mercado","Gestión de recursos (U2)","Seguridad perimetral","Malware y antimalware","Criptografía","Cuestionario resuelto (PDF)"];
-D[4].push("Snapshot|Foto del estado de una VM para revertir cambios; no es un backup y degrada la E/S si se deja abierto","DRS (Dynamic Resource Scheduling)|Balancea la carga entre hosts migrando VMs según el consumo de CPU y memoria","vMotion|Migración en vivo de una VM entre hosts; requiere almacenamiento compartido (SAN o NAS)","Arquitectura hiperconvergente (HCI)|Unifica cómputo, almacenamiento y redes en nodos gestionados por software","VM Escape|El atacante rompe el aislamiento de la VM y ejecuta código en el hipervisor host; se mitiga parchando");
-D[5].push("VPN|Túnel cifrado sobre una red pública que da confidencialidad e integridad a los datos","WAF|Web Application Firewall: firewall de aplicaciones web","NAC|Network Access Control: control de acceso a la red");
-D[7].push("Clave pública (asimétrica)|Usa un par de claves: la pública cifra y solo la privada descifra","Clave privada (simétrica)|Una sola clave compartida cifra y descifra; es rápida");
-const T=(h,r)=>'<div class="tw"><table><tr>'+h.split('|').map(x=>`<th>${x}</th>`).join('')+'</tr>'+r.map(l=>'<tr>'+l.split('|').map(x=>`<td>${x}</td>`).join('')+'</tr>').join('')+'</table></div>',TIP=x=>`<div class="tip">${x}</div>`;
-const REF=[[
-["Cómo funciona y por qué importa",`<p>Antes, cada aplicación tenía su propio servidor para evitar conflictos de software. Resultado: hardware usado al 10 %–15 % y una factura enorme de energía y refrigeración. La virtualización inserta una capa de software, el <b>hipervisor</b>, entre el hardware y los sistemas operativos: reparte CPU, RAM, disco y red entre varias VMs aisladas, y cada VM cree que tiene su propia máquina.</p><p><b>Analogía:</b> un edificio de departamentos en vez de una casa por inquilino. Misma construcción, servicios compartidos y paredes que aíslan a cada familia.</p><p><b>Sobrecompromiso:</b> es como vender más boletos que asientos contando con que no todos viajen a la vez. Funciona mientras las VMs no pidan toda su RAM al mismo tiempo; por eso existen técnicas como el balloon driver para recuperar memoria.</p>`],
-["Físico vs virtualizado",T("Aspecto|Servidor físico clásico|Infraestructura virtualizada",["Uso del hardware|10 %–15 %|80 % o más","Aprovisionamiento|Semanas de compra|Segundos, por clonación","Costo inicial (CAPEX)|Alto|Menor, por consolidación","Energía y refrigeración|Altas|Menores (Green IT)","Recuperación ante desastres|Lenta|VMs replicables en caliente","Reto principal|Espacio y costo|Control administrativo"])],
-["Errores frecuentes",`<ul><li>Pensar que virtualizar solo ahorra hardware: el reto pasa a ser administrativo (sprawl, contención).</li><li>Creer que sobrecompromiso significa recursos ilimitados: existe un punto de saturación.</li><li>Creer que las VMs comparten el sistema operativo: cada VM trae el suyo (los contenedores sí comparten el kernel).</li></ul>`]],
-[
-["Anillos de privilegio paso a paso",`<p>En x86 existen niveles de privilegio llamados anillos. El sistema operativo estaba acostumbrado a ser el dueño de la máquina (Anillo 0) y las aplicaciones viven en el Anillo 3. Con VMs aparece un conflicto: el SO invitado cree mandar, pero el que debe mandar es el hipervisor.</p><ol><li><b>Traducción binaria:</b> el software reescribe al vuelo las instrucciones privilegiadas del invitado. Funciona, pero es lenta.</li><li><b>Virtualización asistida por hardware (Intel VT-x, AMD-V):</b> el procesador agrega un nivel inferior, el Anillo -1, donde vive el hipervisor. El SO invitado sigue en su Anillo 0 sin modificarse y con rendimiento casi igual al de bare-metal.</li></ol><p><b>Analogía:</b> un administrador del edificio por encima del dueño de cada local.</p>`],
-["Tipo 1 vs Tipo 2",T("Aspecto|Tipo 1 (bare-metal)|Tipo 2 (alojado)",["Instalación|Directa sobre el hardware|Como aplicación sobre un SO","Rendimiento|Máximo, baja latencia|Menor, doble capa de traducción","Superficie de ataque|Reducida|Mayor, hereda la del SO base","Uso típico|Data centers y nube (IaaS)|Laboratorios, desarrollo, pruebas QA","Ejemplos|ESXi, Hyper-V, Proxmox|VirtualBox"])+TIP("Truco: si necesitas un SO anfitrión para arrancar el hipervisor, es Tipo 2.")],
-["Errores frecuentes",`<ul><li>Confundir Anillo 0 (el SO) con Anillo -1 (el hipervisor, por debajo).</li><li>Creer que VirtualBox es apto para producción: es de laboratorio y pruebas.</li><li>Hyper-V se instala desde Windows, pero funciona como Tipo 1: el hipervisor corre directo sobre el hardware (dato de refuerzo, no de las diapositivas).</li></ul>`]],
-[
-["SDDC y las 7 capas",`<p>En un centro de datos definido por software (SDDC) cada recurso físico se abstrae y se controla por software y APIs. El marco de Kusnetzky lo divide en 7 capas. Para recordarlas, ve de lo que ve el usuario hacia abajo:</p><ol><li><b>Acceso:</b> cómo entra el usuario (VDI, dispositivos).</li><li><b>Aplicaciones:</b> sandboxing.</li><li><b>Procesamiento:</b> los servidores.</li><li><b>Red:</b> SDN y VPN.</li><li><b>Almacenamiento:</b> SAN y SDS.</li><li><b>Gestión:</b> monitoreo y orquestación (Nagios, vROps).</li><li><b>Seguridad:</b> inspección entre VMs; atraviesa todas las demás.</li></ol>`],
-["VDI paso a paso",`<ol><li>El usuario abre su thin client (equipo ligero).</li><li>El broker de conexiones lo autentica y le asigna un escritorio virtual.</li><li>El escritorio corre como VM en el data center: ahí ocurre el 100 % del procesamiento.</li><li>El cliente solo envía teclas y ratón; el servidor devuelve píxeles.</li></ol><p><b>Ventaja de seguridad:</b> los datos nunca tocan el dispositivo; si lo roban, no se filtra información. <b>Punto débil:</b> depende de la red y de las IOPS del almacenamiento.</p>`],
-["Persistente vs no persistente",T("Aspecto|Persistente|No persistente",["VM por usuario|Una VM única|Clon de la imagen dorada","Cambios del usuario|Se conservan|Se descartan al cerrar sesión","Almacenamiento|Alto (SAN)|Muy bajo","Parches|Uno por uno, lentos|Se actualiza la imagen y aplica a todos","Riesgo de boot storm|Mayor|Menor con aprovisionamiento escalonado","Uso ideal|Usuarios que personalizan|Call centers, aulas"])+TIP("Refuerzo: en no persistente, los documentos del usuario suelen guardarse aparte (perfil o carpetas en red) para no perderlos.")]],
-[
-["IaaS, PaaS y SaaS",T("Modelo|Tú administras|El proveedor administra|Ejemplos",["IaaS|SO, aplicaciones y datos|Red, cómputo, almacenamiento|AWS EC2, Azure","PaaS|Tu código y tus datos|Lo anterior más SO y plataforma|Google App Engine, OpenShift","SaaS|Solo usas el software|Todo|Office 365, Zoom, WhatsApp"])+TIP("Truco: mientras más a la derecha del esquema, menos control y menos trabajo para ti. Analogía de las diapositivas: terreno (IaaS), casa amoblada (PaaS), hotel todo incluido (SaaS).")],
-["El terremoto Broadcom–VMware",`<p>VMware ESXi era el estándar corporativo. Al comprarlo, Broadcom eliminó las licencias perpetuas e impuso suscripciones obligatorias, con paquetes grandes (VVF/VCF) y un mínimo de 72 núcleos por procesador físico. Para infraestructuras medianas, el costo subió de 4x a 5x.</p><p><b>Vendor Lock-in:</b> dependencia tan fuerte de un proveedor que salirse es carísimo. Por eso muchas empresas buscan alternativas:</p>`+T("Alternativa|Idea clave",["Nutanix AHV|Simplicidad HCI; hipervisor gratuito","Hyper-V / Azure Stack HCI|Incluido en Windows Server; requiere hardware compatible","Proxmox VE|Open source (Debian, KVM, LXC, Ceph); sin impuesto comercial, más conocimiento técnico","Red Hat OpenShift|VMs (KVM) junto a contenedores Kubernetes"])],
-["Errores frecuentes",`<ul><li>Confundir CAPEX (inversión inicial) con gasto recurrente: las suscripciones empujan hacia gasto recurrente.</li><li>Creer que vMotion es un backup: solo mueve una VM encendida entre hosts.</li><li>Creer que la alta disponibilidad virtual elimina todo corte: reduce la interrupción migrando antes del colapso.</li></ul>`]],
-[
-["Los 3 problemas: causa, síntoma y solución",T("Problema|Causa|Síntoma|Solución",["VM Sprawl|Crear VMs es fácil y nadie las retira|Disco SAN/NAS al 98 %, licencias gastadas, VMs sin parches|Aprobación y cuotas, auditoría (CPU menor a 5 % por 30 días), caducidad automática","Vecino ruidoso|Una VM acapara CPU, RAM o IOPS|Base de datos que se congela al azar|Reservas y límites (QoS), balanceo","VDI Boot Storm|Muchos inicios de sesión a la vez|Colapso a hora fija, escritorios de hasta 15 min|VDI no persistente, aprovisionamiento escalonado, optimizar IOPS"])+TIP("Distinción clave: el zombi está inactivo y gasta espacio y licencias; el vecino ruidoso está muy activo y gasta rendimiento.")],
-["Memory overcommit y ballooning",`<ol><li>El hipervisor promete más RAM virtual de la que existe físicamente.</li><li>Cuando la RAM física escasea, el balloon driver, instalado dentro del SO invitado, se infla y le pide memoria al invitado.</li><li>El invitado libera páginas que no usa (o las manda a swap).</li><li>El hipervisor reasigna esa RAM a la VM que la necesita.</li></ol><p>Si aun así no alcanza, el hipervisor usa su propio swap, que es mucho más lento: señal de mal dimensionamiento.</p><p><b>Reserva vs límite:</b> la reserva es el mínimo garantizado; el límite es el tope. Analogía: mesa reservada en un restaurante frente a un máximo de platos por mesa. Un límite mal puesto estrangula una VM aunque haya recursos libres.</p>`],
-["Conceptos del cuestionario",T("Concepto|Qué es",["vMotion|Migración en vivo; viaja solo el estado de RAM y CPU, el disco queda en almacenamiento compartido","DRS|Balanceo automático entre hosts usando migraciones en vivo según CPU y memoria","Snapshot|Estado en un instante para revertir; no es backup","HCI|Cómputo, almacenamiento y red en nodos gestionados por software","VM Escape|Romper el aislamiento de la VM y llegar al host; se previene parchando el hipervisor"])],
-["Errores frecuentes",`<ul><li>Confundir VM Sprawl con vecino ruidoso (ver la distinción clave).</li><li>Usar snapshots como respaldo de largo plazo.</li><li>Creer que migrar en vivo mueve los discos por la red: se comparte el almacenamiento.</li></ul>`]],
-[
-["Defensa en capas",`<p>El perímetro funciona como la muralla y la aduana de una ciudad: ninguna herramienta basta sola. El firewall decide quién pasa según reglas (red: IP; aplicación: protocolo). El IDS/IPS vigila lo que pasa; el honeypot atrae atacantes para estudiarlos; el anti-DDoS aprende el tráfico normal y bloquea lo anómalo; las pasarelas filtran el correo malicioso.</p>`],
-["Comparativa de soluciones",T("Solución|Qué hace|Enfoque",["Firewall|Acepta o deniega tráfico según reglas|Prevención","IDS|Detecta y alerta, no bloquea|Pasivo","IPS|Detecta y bloquea el tráfico|Activo, en línea","Honeypot|Señuelo para analizar ataques y nuevo malware|Inteligencia","Anti-DDoS|Líneas base y bloqueo de desviaciones|Disponibilidad","WAF|Protege aplicaciones web|Capa de aplicación","NAC|Controla qué dispositivos entran a la red|Acceso","UTM|Varias funciones en un solo equipo|Todo en uno"])+TIP("WAF, NAC y UTM: definición de refuerzo; las diapositivas solo los nombran como Tarea 1.")],
-["Errores frecuentes",`<ul><li>Confundir IDS con IPS: el primero avisa, el segundo bloquea.</li><li>Firmas detectan ataques conocidos; anomalías detectan lo nuevo pero pueden dar falsos positivos.</li><li>El anti-DDoS necesita un periodo de aprendizaje antes de pasar a modo bloqueo.</li></ul>`]],
-[
-["Tipos de malware",T("Tipo|Cómo actúa",["Virus|Infecta archivos ejecutables; actúa cuando se ejecuta el archivo","Gusano|Se copia solo y se propaga por correo, P2P o USB; no infecta otros programas","Troyano|Se disfraza de programa inofensivo y abre una puerta trasera (backdoor)","Ransomware|Cifra tus archivos y exige rescate","Rogueware|Falso antivirus","Botnet|Red de equipos infectados controlados a la vez"])],
-["Cómo entra y cómo se frena",`<p><b>Vías de infección:</b> vulnerabilidades sin parchear, ingeniería social (adjuntos, cracks, descargas P2P), dispositivos extraíbles y cookies maliciosas.</p><p><b>Defensa:</b> actualizar SO y programas, antivirus al día, firewall activo, mínimo privilegio, doble factor, contraseñas fuertes y copias de seguridad externas. La motivación pasó de la fama (1987–1999) al dinero (desde 2005).</p>`],
-["Errores frecuentes",`<ul><li>Confiar en una sola herramienta: conviene contrastar con varias y desconfiar del rogueware.</li><li>La diapositiva de hosting dice que conviene guardar el backup en el espacio web; parece un error, lo lógico es no guardarlo ahí porque los intrusos pueden manipularlo. Confírmalo con tu docente.</li><li>Gusano no es virus: el gusano no necesita infectar otros programas.</li></ul>`]],
-[
-["Los tres pilares",`<p>Analogía de la carta: la <b>confidencialidad</b> es el sobre cerrado, la <b>integridad</b> es el sello de lacre intacto y el <b>no repudio</b> es la firma que el remitente no puede negar. Se suma la autenticidad: saber que quien envía es quien dice ser.</p><p>Un buen cifrado debe ser proporcional al nivel de seguridad, con claves y algoritmo sencillos, errores que no se propaguen y un mensaje cifrado que no supere el tamaño del original.</p>`],
-["Clave pública vs privada (Tema 1.4)",T("Aspecto|Clave pública (asimétrica)|Clave privada (simétrica)",["Claves|Un par: pública y privada|Una sola compartida","Cómo se usa|La pública cifra, solo la privada descifra|La misma cifra y descifra","Velocidad|Más lenta|Más rápida","Reto|Costo de procesamiento|Compartir la clave de forma segura"])+TIP("Refuerzo: las diapositivas solo listan estos temas; la explicación es general.")],
-["Errores frecuentes",`<ul><li>Confundir cifrado con integridad: cifrar oculta el contenido, no prueba que no cambió.</li><li>Pensar que criptografía oculta que existe un mensaje: eso es esteganografía.</li><li>Firma digital: se firma con la clave privada y se verifica con la pública.</li></ul>`]],[]];
-const F=[];D.forEach((a,t)=>a.forEach(s=>{const[x,y]=s.split("|");F.push({t,a:x,d:y})}));
-const $=id=>document.getElementById(id),app=$("app"),KEY="iv-ruta-v1";let S={read:{},best:{},lg:{}};
-try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},rnd=a=>a[Math.random()*a.length|0];
-const el=h=>app.innerHTML=h,on=(id,f)=>{const e=$(id);if(e)e.onclick=f},done=i=>(S.best[i]||0)>=80;
-const oth=(f,n)=>{const o=F.filter(x=>x!==f&&x.a!=f.a&&x.d!=f.d);return[...mix(o.filter(x=>x.t==f.t)),...mix(o.filter(x=>x.t!=f.t))].slice(0,n)};
-const MCq=(p,r,w,e,tag)=>({k:"mc",p,o:mix([{t:r,ok:1},...w.map(t=>({t}))]),e,tag});
-const qD=f=>MCq("Elige la respuesta correcta para: <b>"+f.a+"</b>",f.d,oth(f,3).map(x=>x.d),f.a+": "+f.d,"Definición");
-const qT=f=>MCq("¿A qué concepto corresponde?<br><i>"+f.d+"</i>",f.a,oth(f,3).map(x=>x.a),f.a+": "+f.d,"Concepto");
-const qV=f=>{const t=Math.random()<.5,g=oth(f,1)[0];return{k:"mc",p:"Verdadero o falso: <b>"+f.a+"</b> — "+(t?f.d:g.d),o:mix([{t:"Verdadero",ok:t?1:0},{t:"Falso",ok:t?0:1}]),e:f.a+": "+f.d,tag:"Verdadero o falso"}};
-const qO=f=>{const ans=f.d.split(" ");if(ans.length>14)return qD(f);let w=mix(ans),k=0;while(w.join(" ")==ans.join(" ")&&k++<9)w=mix(ans);return{k:"o",p:"Ordena las palabras para formar la definición de <b>"+f.a+"</b>",w,ans,s:[],e:f.a+": "+f.d,tag:"Ordenar"}};
-const qC=s=>{const c=s.split("|");return MCq("<b>Caso:</b> "+c[0],c[1],c.slice(2),"Respuesta: "+c[1],"Caso práctico")};
-const qP=x=>x.k=="m"?MCq(x.p,x.ok,x.w,x.e,"Cuestionario resuelto"):{k:"mc",p:"Verdadero o falso: "+x.p,o:mix([{t:"Verdadero",ok:x.v?1:0},{t:"Falso",ok:x.v?0:1}]),e:x.e,tag:"Cuestionario resuelto"};
-const ans=x=>x.k=="m"?x.ok:x.v?"Verdadero":"Falso";
-function round(v,n=15){let fl=[],pl=[],cl=[];const nf=()=>{if(!fl.length)fl=mix(F);return fl.pop()},np=()=>{if(!pl.length)pl=mix(PA);return pl.pop()},nc=()=>{if(!cl.length)cl=mix(C);return cl.pop()};const L=[];
- for(let i=0;i<n;i++){const r=Math.random();L.push(v==1?(r<.3?qP(np()):r<.55?qD(nf()):r<.8?qT(nf()):qV(nf())):(r<.4?qP(np()):r<.55?qC(nc()):r<.75?qO(nf()):r<.9?qV(nf()):qT(nf())))}
- return L}
-function run(z,list,rec,again){let n=0,sc=0,fails=[];
- const draw=()=>{
-  if(n==list.length){const pc=Math.round(sc/list.length*100);rec&&rec(pc);
-   z.innerHTML=`<div class="card"><h3>${sc} de ${list.length} correctas (${pc} %)</h3><p>${pc>=80?"Muy bien, lo dominas.":"Revisa los fallos y repite."}</p>${fails.length?"<h3>Para repasar</h3><ul>"+fails.map(q=>`<li>${q.p}<br><b>${q.e}</b></li>`).join("")+"</ul>":""}<div class="row"><button class="pri" id="re">${again.t}</button>${again.x||""}</div></div>`;on("re",again.f);return}
-  const q=list[n];
-  z.innerHTML=`<p class="mut">Pregunta ${n+1} de ${list.length} · <span class="lv">${q.tag}</span></p><div class="bar"><i style="width:${n/list.length*100}%"></i></div><div class="card"><h3>${q.p}</h3><div id="in"></div><div id="fb" aria-live="polite"></div></div>`;
-  const inn=$("in"),fin=hit=>{if(hit)sc++;else fails.push(q);$("fb").innerHTML=`<p><b>${hit?"Correcto.":"No era esa."}</b> ${q.e}</p><button class="pri" id="nq">${n==list.length-1?"Ver resultado":"Siguiente"}</button>`;on("nq",()=>{n++;draw()})};
-  if(q.k=="mc"){inn.className="opts";inn.innerHTML=q.o.map((o,j)=>`<button data-o="${j}">${o.t}</button>`).join("");
-   inn.querySelectorAll("button").forEach(b=>b.onclick=()=>{const o=q.o[+b.dataset.o];inn.querySelectorAll("button").forEach((x,j)=>{x.disabled=true;if(q.o[j].ok)x.classList.add("good")});if(!o.ok)b.classList.add("wrong");fin(!!o.ok)})}
-  else{const od=()=>{inn.innerHTML=`<div class="chips2">${q.s.map(j=>`<button data-r="${j}">${q.w[j]}</button>`).join("")||'<span class="mut">Toca las palabras en orden</span>'}</div><div class="chips2 pool">${q.w.map((w,j)=>q.s.includes(j)?"":`<button data-a="${j}">${w}</button>`).join("")}</div><button class="pri" id="ck">Comprobar</button>`;
-   inn.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{q.s.splice(q.s.indexOf(+b.dataset.r),1);od()});
-   inn.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{q.s.push(+b.dataset.a);od()});
-   on("ck",()=>{if(!q.s.length)return;const g=q.s.map(j=>q.w[j]).join(" ")==q.ans.join(" ");inn.innerHTML=`<div class="chips2 ${g?"g":"b"}">${q.s.map(j=>q.w[j]).join(" ")}</div>`;fin(g)})};od()}
- };draw()}
-const mf=i=>F.filter(f=>f.t==i);
-function pages(i){const o=[],R=(REF[i]||[]).map(r=>["Refuerzo · "+r[0],'<p class="mut">Explicación adicional; no es texto literal de las diapositivas.</p>'+r[1]]);if(i<8){const a=mf(i);for(let k=0;k<a.length;k+=4)o.push(["Parte "+(k/4+1)+" de "+Math.ceil(a.length/4),a.slice(k,k+4).map(f=>`<p><b>${f.a}</b><br>${f.d}</p>`).join("")])}
- else for(let k=0;k<PA.length;k+=4)o.push(["Preguntas "+(k+1)+" a "+Math.min(k+4,PA.length),PA.slice(k,k+4).map(x=>`<p><b>${x.p}</b><br>Respuesta: ${ans(x)}<br><span class="mut">${x.e}</span></p>`).join("")]);return o.concat(R)}
-const cardsOf=i=>i<8?mf(i).map(f=>[f.a,f.d]):PA.map(x=>[x.p,ans(x)+". "+x.e]);
-const pracOf=i=>i<8?mix(mf(i)).slice(0,10).map(f=>rnd([qD,qT,qV,qO])(f)):mix(PA).map(qP);
-function home(){const n=[...Array(9).keys()].filter(done).length;
- el(`<h1>Infraestructuras Virtualizadas</h1><p>Unidades 1 y 2. Estudia por módulos y practica con bancos de preguntas que nunca se repiten igual.</p><div class="big"><button class="a" data-go="ruta"><b>Ruta de estudio</b><span class="mut">9 módulos: aprende, memoriza y practica. Dominados: ${n} de 9</span><div class="bar"><i style="width:${n/9*100}%"></i></div></button><button class="c" data-go="lg1"><b>Preguntas generales 1</b><span class="mut">Conceptos, definiciones y verdadero/falso. Lecciones de 15 preguntas, siempre nuevas.${S.lg[1]!==undefined?" Mejor: "+S.lg[1]+" %.":""}</span></button><button class="c" data-go="lg2"><b>Banco de preguntas 2</b><span class="mut">Casos prácticos, ordenar definiciones y las ${PA.length} preguntas del cuestionario resuelto.${S.lg[2]!==undefined?" Mejor: "+S.lg[2]+" %.":""}</span></button></div>`)}
-function ruta(){el(`<button data-go="inicio">← Inicio</button><h2 style="margin-top:14px">Ruta de estudio</h2><p class="mut">Un módulo se completa al acertar 80 % o más en su práctica.</p><ol class="route">${TOP.map((t,i)=>`<li class="${done(i)?"done":""}"><span class="node">${done(i)?"✓":i+1}</span><button data-go="m${i+1}"><b>${t}</b><span class="mut">${i<8?mf(i).length+" conceptos":PA.length+" preguntas"}${S.best[i]!==undefined?" · Mejor práctica: "+S.best[i]+" %":""}</span></button></li>`).join("")}</ol>`)}
-function station(i){const pg=pages(i),last=i==8;
- el(`<button data-go="ruta">← Ruta</button><p class="mut" style="margin-top:14px">Módulo ${i+1} de 9</p><h2>${TOP[i]}</h2><div class="tabs"><button id="t0">1. Aprende</button><button id="t1">2. Memoriza</button><button id="t2">3. Practica</button></div><section id="z"></section>`);
- const z=$("z"),tab=k=>{[0,1,2].forEach(j=>$("t"+j).setAttribute("aria-pressed",j===k));[learn,cards,prac][k]()};[0,1,2].forEach(k=>on("t"+k,()=>tab(k)));
- function learn(){let p=Math.min(S.read[i]||0,pg.length-1);const draw=()=>{S.read[i]=p;save();const ls=p==pg.length-1;
-  z.innerHTML=`<div class="bar"><i style="width:${(p+1)/pg.length*100}%"></i></div><p class="mut">Lección ${p+1} de ${pg.length}</p><div class="card"><h3>${pg[p][0]}</h3>${pg[p][1]}</div><div class="row between"><button id="pv" ${p?"":"disabled"}>Anterior</button><button class="pri" id="nx">${ls?"Memorizar →":"Siguiente"}</button></div>`;
-  on("pv",()=>{p--;draw()});on("nx",()=>{if(ls)tab(1);else{p++;draw()}})};draw()}
- function cards(){let deck=mix(cardsOf(i)),flip=false,known=0;const total=deck.length;const draw=()=>{
-  if(!deck.length){z.innerHTML=`<div class="card"><h3>Repasaste las ${total} tarjetas</h3><p>Ahora comprueba cuánto recuerdas.</p><button class="pri" id="p">Ir a practicar</button></div>`;on("p",()=>tab(2));return}
-  const c=deck[0];z.innerHTML=`<p class="mut">Piensa la respuesta antes de girar. Sabidas: ${known} de ${total}</p><button class="flip ${flip?"back":""}" id="f">${flip?`<b>${c[1]}</b>`:c[0]}<small>${flip?"Toca para ver el concepto":"Toca para ver la respuesta"}</small></button>${flip?'<div class="row" style="margin-top:12px"><button id="ag">Repetir después</button><button class="pri" id="ok">Ya la sé</button></div>':""}`;
-  on("f",()=>{flip=!flip;draw()});on("ag",()=>{deck.push(deck.shift());flip=false;draw()});on("ok",()=>{deck.shift();known++;flip=false;draw()})};draw()}
- function prac(){run(z,pracOf(i),pc=>{S.best[i]=Math.max(S.best[i]||0,pc);save()},{t:"Repetir práctica",f:prac,x:`<button data-go="${last?"ruta":"m"+(i+2)}">${last?"Volver a la ruta":"Siguiente módulo"}</button>`})}
- tab(0)}
-function lg(v){el(`<button data-go="inicio">← Inicio</button><h2 style="margin-top:14px">${v==1?"Preguntas generales 1":"Banco de preguntas 2"}</h2><p class="mut">15 preguntas nuevas cada vez: cambian las preguntas, el orden de las opciones y las palabras.${S.lg[v]!==undefined?" Mejor resultado: "+S.lg[v]+" %.":""}</p><section id="z"></section>`);
- run($("z"),round(v),pc=>{S.lg[v]=Math.max(S.lg[v]||0,pc);save()},{t:"Nueva lección",f:()=>lg(v),x:'<button data-go="inicio">Inicio</button>'})}
-function route(){const h=location.hash.slice(1),m=h.match(/^m(\d)$/);m&&TOP[m[1]-1]?station(m[1]-1):h=="ruta"?ruta():/^lg[12]$/.test(h)?lg(+h[2]):home();scrollTo(0,0)}
-document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){const h=g.dataset.go;location.hash==="#"+h?route():location.hash=h}});
-addEventListener("hashchange",route);route();
-</script></body></html>
+var C=[
+["Quieres saber cuántos estudiantes usan una herramienta y hacerlo con números. ¿Qué enfoque usas?",["Cuantitativo","Cualitativo","Ninguno"],0,"Contar y cuantificar es cuantitativo."],
+["Quieres entender cómo viven los docentes el cambio a clases virtuales, con entrevistas. ¿Qué enfoque usas?",["Cuantitativo","Cualitativo","Solo estadística"],1,"Comprender experiencias y significados es cualitativo."],
+["“Aplicamos una encuesta por Google Forms de 15 preguntas”. ¿Qué es la encuesta y qué es el formulario?",["Encuesta = técnica; formulario = instrumento","Encuesta = instrumento; formulario = técnica","Ambos son técnicas"],0,"Técnica = cómo; instrumento = con qué."],
+["Anotas presente/ausente si cada empleado bloquea su pantalla al levantarse. ¿Qué instrumento usas?",["Cuestionario","Lista de cotejo o guía de observación","Ficha documental"],1,"Observación → guía de observación o lista de cotejo."],
+["Una balanza marca 70 kg hoy y 85 kg mañana sin que cambies. ¿Qué falla?",["Validez","Confiabilidad","Deseabilidad social"],1,"No da resultados consistentes: falla la confiabilidad."],
+["Tu test dice medir inglés, pero solo evalúa matemáticas. ¿Qué falla?",["Validez","Confiabilidad","Tabulación"],0,"No mide lo que dice medir: falla la validez."],
+["Tres docentes revisan tu cuestionario antes de aplicarlo. ¿Qué validez buscas?",["De criterio","De contenido","De constructo"],1,"Juicio de expertos = validez de contenido."],
+["Tu Alfa de Cronbach salió 0,45. ¿Qué indica?",["Es aceptable","La consistencia interna es insuficiente (se espera ≥ 0,70)","Es perfecto"],1,"El umbral habitual es 0,70."],
+["Los empleados dicen que siempre usan contraseñas seguras, aunque no es cierto. ¿Qué sesgo es?",["Reactividad del observado","Deseabilidad social","Validez de criterio"],1,"Responden lo que queda bien."],
+["Encuentras una edad “250” en tu base. ¿En qué paso del procesamiento estás?",["Limpieza","Tabulación","Interpretación"],0,"Detectar valores atípicos es limpieza."],
+["Escribes “Sí = 1, No = 2” en tu base de datos. ¿Qué paso es?",["Codificación","Organización","Limpieza"],0,"Asignar códigos numéricos o etiquetas es codificación."],
+["“El 72 % no usa contraseñas seguras”. ¿Qué es eso?",["Análisis (lo que se encontró)","Interpretación completa","Conclusión final"],0,"Presenta datos; la interpretación explicaría su significado y lo compararía con la teoría."],
+["“Eso indica poca cultura de ciberseguridad, en línea con estudios previos, aunque la muestra fue pequeña.” ¿Qué es?",["Limpieza","Interpretación","Tabulación"],1,"Explica el significado, compara con estudios y valora el alcance."]];
+var R=[["Encuesta","Cuestionario"],["Entrevista","Guía de entrevista"],["Observación","Lista de cotejo"],["Grupo focal","Guía de discusión"],["Análisis documental","Ficha de análisis"]];
+
+var seen={};
+try{seen=JSON.parse(localStorage.getItem("ird3")||"{}")}catch(e){}
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function sv(){try{localStorage.setItem("ird3",JSON.stringify(seen))}catch(e){}}
+function cnt(k){return seen[k]?Object.keys(seen[k]).length:0}
+var app=document.getElementById("app"),bc=document.getElementById("bc");
+function prog(){var n=0,m=0;T.forEach(function(t,k){n+=cnt(k);m+=t.i.length});document.getElementById("pg").style.width=(n/m*100)+"%";document.getElementById("pt").textContent=n+" / "+m+" conceptos"}
+function crumbs(a){bc.innerHTML=a.map(function(x){return x[1]?"<a href='#"+x[1]+"'>"+x[0]+"</a>":"<span>"+x[0]+"</span>"}).join("<i>›</i>")}
+function row(href,n,t,sub,pct,ok){return "<a class='tc "+(ok?"ok":"")+"' href='#"+href+"'><div class='n'>"+n+"</div><div class='t'><h3>"+t+"</h3><small>"+sub+"</small>"+(pct!==null?"<div class='mini'><i style='width:"+pct+"%'></i></div>":"")+"</div><div class='ch'>›</div></a>"}
+function home(){crumbs([["Inicio",null]]);
+var h="<h1>Instrumentos de recolección de datos</h1><p class='lead'>Análisis e interpretación de resultados. Avanza tema por tema: cada concepto tiene su propia página con explicación y ejemplo.</p>";
+T.forEach(function(t,k){var c=cnt(k);h+=row("t"+(k+1),k+1,t.t,t.g+" · "+t.i.length+" conceptos"+(c>=t.i.length?" · completado ✓":" · "+c+" vistos"),Math.round(c/t.i.length*100),c>=t.i.length)});
+h+=row("practica","🎯","Práctica","Casos reales y relacionar técnica con instrumento",null,false);app.innerHTML=h}
+function topic(k){var t=T[k];crumbs([["Inicio","inicio"],[(k+1)+". "+t.t,null]]);
+var h="<span class='tag'>"+t.g+"</span><h1>"+t.t+"</h1><p class='lead'>"+cnt(k)+" de "+t.i.length+" conceptos vistos. Abre cada uno en orden o elige el que quieras.</p>";
+t.i.forEach(function(x,j){var s=seen[k]&&seen[k][j];h+=row("t"+(k+1)+"-c"+(j+1),j+1,x[0],s?"Visto ✓":"Pendiente",null,s)});
+h+="<div class='nav'>"+(k>0?"<a class='btn alt' href='#t"+k+"'>← Tema anterior</a>":"<a class='btn alt' href='#inicio'>← Inicio</a>")+(k<T.length-1?"<a class='btn' href='#t"+(k+2)+"'>Siguiente tema →</a>":"<a class='btn' href='#practica'>Ir a la práctica →</a>")+"</div>";app.innerHTML=h}
+function concept(k,j){var t=T[k],x=t.i[j];seen[k]=seen[k]||{};seen[k][j]=1;sv();
+crumbs([["Inicio","inicio"],[(k+1)+". "+t.t,"t"+(k+1)],[x[0],null]]);
+var n=t.i.length,pre=j>0?"t"+(k+1)+"-c"+j:"t"+(k+1),nx=j<n-1?"t"+(k+1)+"-c"+(j+2):"t"+(k+1);
+app.innerHTML="<span class='tag'>"+t.g+" · "+t.t+"</span><h1>"+x[0]+"</h1><div class='step'>Concepto "+(j+1)+" de "+n+"</div><div class='mini' style='margin-bottom:6px'><i style='width:"+((j+1)/n*100)+"%'></i></div>"+
+"<div class='card'><h2>¿Qué es?</h2><p class='def'>"+x[1]+"</p><div class='ex'><b>💡 Ejemplo:</b> "+x[2]+"</div></div>"+
+"<div class='nav'><a class='btn alt' href='#"+pre+"'>← "+(j>0?"Anterior":"Volver al tema")+"</a><a class='btn alt' href='#t"+(k+1)+"'>Ver todos</a><a class='btn' href='#"+nx+"'>"+(j<n-1?"Siguiente →":"Terminar tema ✓")+"</a></div>";prog()}
+function prac(){crumbs([["Inicio","inicio"],["Práctica",null]]);
+app.innerHTML="<h1>Práctica</h1><p class='lead'>Pon a prueba lo que estudiaste.</p>"+row("casos","1","Casos reales","13 situaciones con respuesta explicada",null,false)+row("relacionar","2","Relacionar","Une cada técnica con su instrumento",null,false)+"<div class='nav'><a class='btn alt' href='#inicio'>← Inicio</a></div>"}
+var qs,qi,sc;
+function casos(){crumbs([["Inicio","inicio"],["Práctica","practica"],["Casos reales",null]]);qs=sh(C);qi=0;sc=0;qn()}
+function qn(){if(qi>=qs.length){app.innerHTML="<div class='card'><h2>Resultado: "+sc+" / "+qs.length+"</h2><p>"+(sc>=qs.length*0.8?"¡Muy bien, dominas el tema!":"Repasa los conceptos y vuelve a intentarlo.")+"</p><div class='nav'><a class='btn alt' href='#practica'>← Práctica</a><button class='btn' onclick='casos()'>Reintentar</button></div></div>";return}
+var q=qs[qi],ops=sh(q[1].map(function(t,i){return{t:t,c:i===q[2]}}));
+app.innerHTML="<span class='tag'>Caso "+(qi+1)+" de "+qs.length+"</span><div class='card'><h2>"+q[0]+"</h2><div id='ops'></div><div class='fb' id='fb'></div></div><div class='nav'><a class='btn alt' href='#practica'>← Salir</a></div>";
+var box=document.getElementById("ops");
+ops.forEach(function(o){var b=document.createElement("button");b.className="opt";b.textContent=o.t;b.onclick=function(){if(box.dataset.d)return;box.dataset.d=1;if(o.c){b.classList.add("ok");sc++}else b.classList.add("no");Array.prototype.forEach.call(box.children,function(x,k){if(ops[k].c)x.classList.add("ok")});document.getElementById("fb").innerHTML=(o.c?"✅ Correcto. ":"❌ Incorrecto. ")+q[3]+"<div class='nav'><span></span><button class='btn' onclick='qi++;qn()'>Siguiente →</button></div>"};box.appendChild(b)})}
+var a,hits;
+function rel(){crumbs([["Inicio","inicio"],["Práctica","practica"],["Relacionar",null]]);var L=sh(R.map(function(x,i){return i})),Rr=sh(R.map(function(x,i){return i}));a=-1;hits=0;
+app.innerHTML="<h1>Relacionar</h1><p class='lead'>Toca una técnica y luego su instrumento.</p><div class='card'><div class='grid'><div id='l'></div><div id='r'></div></div><div class='fb' id='ms'></div></div><div class='nav'><a class='btn alt' href='#practica'>← Práctica</a><button class='btn' onclick='rel()'>Reiniciar</button></div>";
+L.forEach(function(i){var b=document.createElement("button");b.className="m";b.textContent=R[i][0];b.dataset.i=i;b.onclick=function(){if(b.classList.contains("ok"))return;Array.prototype.forEach.call(document.querySelectorAll("#l .m"),function(x){x.classList.remove("sel")});b.classList.add("sel");a=i};document.getElementById("l").appendChild(b)});
+Rr.forEach(function(i){var b=document.createElement("button");b.className="m";b.textContent=R[i][1];b.onclick=function(){if(a<0||b.classList.contains("ok"))return;var l=document.querySelector("#l .m[data-i='"+a+"']");if(a===i){b.classList.add("ok");l.classList.remove("sel");l.classList.add("ok");hits++;a=-1;document.getElementById("ms").textContent=hits===R.length?"🎉 ¡Todas correctas!":"✅ Correcto"}else{b.classList.add("no");setTimeout(function(){b.classList.remove("no")},600);document.getElementById("ms").textContent="❌ Esa no va con "+R[a][0]}};document.getElementById("r").appendChild(b)})}
+function route(){var h=location.hash.replace("#",""),m;window.scrollTo(0,0);
+if(m=h.match(/^t(\d+)-c(\d+)$/)){var k=+m[1]-1,j=+m[2]-1;if(T[k]&&T[k].i[j])return concept(k,j)}
+else if(m=h.match(/^t(\d+)$/)){if(T[+m[1]-1])return topic(+m[1]-1)}
+else if(h==="practica")return prac();
+else if(h==="casos")return casos();
+else if(h==="relacionar")return rel();
+home()}
+window.addEventListener("hashchange",route);
+route();prog();
+</script>
+</body>
+</html>
